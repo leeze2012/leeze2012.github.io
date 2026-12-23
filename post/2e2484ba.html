@@ -4,7 +4,7 @@
   <!-- hexo-inject:begin --><!-- hexo-inject:end --><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width">
 <meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 5.4.2">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
 
   <link rel="apple-touch-icon" sizes="180x180" href="https://static.xiaosige.com/img/favicon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="https://static.xiaosige.com/img/favicon.png">
@@ -649,7 +649,7 @@ canvas#canvas {
         <i class="far fa-file-word"></i>
       </span>
       <span class="post-meta-item-text">本文字数：</span>
-      <span>460</span>
+      <span>436</span>
     </span>
     <span class="post-meta-item" title="阅读时长">
       <span class="post-meta-item-icon">
@@ -670,18 +670,26 @@ canvas#canvas {
 <span id="more"></span>
 
 <h3 id="操作"><a href="#操作" class="headerlink" title="操作"></a>操作</h3><ol>
-<li>从原地址<code>克隆</code>一份<code>裸版本库</code><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token builtin class-name">cd</span> ~/gitfromlocaltogitee
-<span class="token function">git</span> clone <span class="token parameter variable">--bare</span> http://10.211.55.81:3000/leeze/xiaosige.git<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></li>
-<li>然后到<code>新的 Git 服务器</code>上创建一个新项目，比如 <code>gitee码云</code>上创建一个私有仓库xiaosige。</li>
-<li>以镜像推送的方式上传代码到 GitCafe 服务器上。<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token builtin class-name">cd</span> ~/gitfromlocaltogitee/xiaosige.git
-<span class="token function">git</span> push <span class="token parameter variable">--mirror</span> https://gitee.com/leeze/xiaosige.git<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></li>
-<li>删除本地代码 <code>xiaosige.git</code></li>
-<li>到新服务器 gitee 上找到 Clone 地址，直接 Clone 到本地就可以了。<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">git</span> clone https://gitee.com/leeze/xiaosige.git<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></li>
+<li>从原地址<code>克隆</code>一份<code>裸版本库</code></li>
 </ol>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token builtin class-name">cd</span> ~/gitfromlocaltogitee
+<span class="token function">git</span> clone <span class="token parameter variable">--bare</span> http://10.211.55.81:3000/leeze/xiaosige.git<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<ol start="2">
+<li>然后到<code>新的 Git 服务器</code>上创建一个新项目，比如 <code>gitee码云</code>上创建一个私有仓库xiaosige。</li>
+<li>以镜像推送的方式上传代码到 GitCafe 服务器上。</li>
+</ol>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token builtin class-name">cd</span> ~/gitfromlocaltogitee/xiaosige.git
+<span class="token function">git</span> push <span class="token parameter variable">--mirror</span> https://gitee.com/leeze/xiaosige.git<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<ol start="4">
+<li>删除本地代码 <code>xiaosige.git</code></li>
+<li>到新服务器 gitee 上找到 Clone 地址，直接 Clone 到本地就可以了。</li>
+</ol>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">git</span> clone https://gitee.com/leeze/xiaosige.git<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+
 <br>
 
 <p>  <code> 这种方式可以保留原版本库中的所有内容包括提交的历史记录、注释等等。</code></p>
-<link rel="stylesheet" href="/css/spoiler.css" type="text/css"><script src="/js/spoiler.js" type="text/javascript" async></script>
+
     </div>
 
     
@@ -792,13 +800,13 @@ canvas#canvas {
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="站点总字数">435k</span>
+    <span title="站点总字数">415k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="站点阅读时长">6:35</span>
+    <span title="站点阅读时长">6:18</span>
   </span>
 </div>
 <div class="busuanzi-count">

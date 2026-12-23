@@ -4,7 +4,7 @@
   <!-- hexo-inject:begin --><!-- hexo-inject:end --><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width">
 <meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 5.4.2">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
 
   <link rel="apple-touch-icon" sizes="180x180" href="https://static.xiaosige.com/img/favicon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="https://static.xiaosige.com/img/favicon.png">
@@ -655,7 +655,7 @@ canvas#canvas {
         <i class="far fa-file-word"></i>
       </span>
       <span class="post-meta-item-text">本文字数：</span>
-      <span>5.4k</span>
+      <span>5.2k</span>
     </span>
     <span class="post-meta-item" title="阅读时长">
       <span class="post-meta-item-icon">
@@ -840,7 +840,9 @@ db.auth('admin','123456') <span aria-hidden="true" class="line-numbers-rows"><sp
 <pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">openssl rand <span class="token parameter variable">-base64</span> <span class="token number">666</span> <span class="token operator">&gt;</span> mongodb.key <span class="token comment"># 生成认证文件</span>
 <span class="token function">chmod</span> <span class="token number">600</span> mongodb.key <span class="token comment"># 设置执行权限</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
 <ul>
-<li>设置配置文件<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># /mnt/mongodb/mconf/mongod.conf</span>
+<li>设置配置文件</li>
+</ul>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># /mnt/mongodb/mconf/mongod.conf</span>
 net:
   port: <span class="token number">27017</span>
   bindIp: <span class="token number">0.0</span>.0.0
@@ -859,12 +861,15 @@ security:
 replication:
   replSetName: <span class="token string">"mset"</span>
   secondaryIndexPrefetch: <span class="token string">"all"</span>
- <span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></li>
-<li>启动容器<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">docker</span> run <span class="token parameter variable">--name</span> m1 <span class="token parameter variable">-p</span> <span class="token number">27001</span>:27017 <span class="token parameter variable">-v</span> /mnt/mongodb/mconf:/data/configdb <span class="token parameter variable">--network</span> tms --network-alias m1 <span class="token parameter variable">-d</span> mongo:5.0.6 mongod <span class="token parameter variable">-f</span> /data/configdb/mongod.conf
+ <span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<ul>
+<li>启动容器</li>
+</ul>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">docker</span> run <span class="token parameter variable">--name</span> m1 <span class="token parameter variable">-p</span> <span class="token number">27001</span>:27017 <span class="token parameter variable">-v</span> /mnt/mongodb/mconf:/data/configdb <span class="token parameter variable">--network</span> tms --network-alias m1 <span class="token parameter variable">-d</span> mongo:5.0.6 mongod <span class="token parameter variable">-f</span> /data/configdb/mongod.conf
 <span class="token function">docker</span> run <span class="token parameter variable">--name</span> m2 <span class="token parameter variable">-p</span> <span class="token number">27002</span>:27017 <span class="token parameter variable">-v</span> /mnt/mongodb/mconf:/data/configdb <span class="token parameter variable">--network</span> tms --network-alias m2 <span class="token parameter variable">-d</span> mongo:5.0.6 mongod <span class="token parameter variable">-f</span> /data/configdb/mongod.conf
 <span class="token function">docker</span> run <span class="token parameter variable">--name</span> m3 <span class="token parameter variable">-p</span> <span class="token number">27003</span>:27017 <span class="token parameter variable">-v</span> /mnt/mongodb/mconf:/data/configdb <span class="token parameter variable">--network</span> tms --network-alias m3 <span class="token parameter variable">-d</span> mongo:5.0.6 mongod <span class="token parameter variable">-f</span> /data/configdb/mongod.conf
-<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></li>
-</ul>
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+
 <h3 id="PS"><a href="#PS" class="headerlink" title="PS"></a>PS</h3><p><code>mongodb://10.211.55.81:27017</code><br><code>mongodb://leeze:leeze@10.211.55.81:27017/?authSource=flux</code></p>
 <pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment">#更新源 </span>
 <span class="token function">apt-get</span> update 
@@ -874,7 +879,7 @@ replication:
 <span class="token function">vim</span> /etc/mongod.conf.orig<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 
 <h3 id="参考"><a href="#参考" class="headerlink" title="参考"></a>参考</h3><div class="note success no-icon"><p><a target="_blank" rel="noopener" href="https://www.cnblogs.com/cwp-bg/p/10403327.html">docker之安装和管理mongodb </a><br><a target="_blank" rel="noopener" href="https://www.cnblogs.com/smiler/p/10112676.html">Docker搭建MongoDB</a><br><a target="_blank" rel="noopener" href="https://cloud.tencent.com/developer/article/1409001">docker安装mongodb并备份</a><br><a target="_blank" rel="noopener" href="https://www.cnblogs.com/caibao666/p/12575569.html">docker配置搭建mongo复制集 </a></p>
-</div><link rel="stylesheet" href="/css/spoiler.css" type="text/css"><script src="/js/spoiler.js" type="text/javascript" async></script>
+</div>
     </div>
 
     
@@ -985,13 +990,13 @@ replication:
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="站点总字数">435k</span>
+    <span title="站点总字数">415k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="站点阅读时长">6:35</span>
+    <span title="站点阅读时长">6:18</span>
   </span>
 </div>
 <div class="busuanzi-count">

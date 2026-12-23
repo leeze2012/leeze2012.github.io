@@ -1,464 +1,250 @@
 <?xml version="1.0" encoding="utf-8"?>
-<rss version="2.0"
-  xmlns:atom="http://www.w3.org/2005/Atom"
-  xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>小四儿</title>
     <link>https://www.xiaosige.com/</link>
-    
+    <description>心之所愿，无所不至！</description>
+    <language>zh-CN</language>
+    <copyright>All rights reserved 2026, leeze</copyright>
+    <lastBuildDate>Wed, 14 May 2025 15:29:38 GMT</lastBuildDate>
+    <generator>Hexo</generator>
     <image>
       <url>https://www.xiaosige.com/icon.png</url>
       <title>小四儿</title>
       <link>https://www.xiaosige.com/</link>
     </image>
-    
     <atom:link href="https://www.xiaosige.com/rss2.xml" rel="self" type="application/rss+xml"/>
-    
-    <description>因上努力，果上随缘！</description>
-    <pubDate>Wed, 14 May 2025 15:29:38 GMT</pubDate>
-    <generator>http://hexo.io/</generator>
-    
     <item>
       <title>在daemon.json中配置hosts后无法启动docker</title>
       <link>https://www.xiaosige.com/post/257c64af.html</link>
-      <guid>https://www.xiaosige.com/post/257c64af.html</guid>
-      <pubDate>Wed, 14 May 2025 15:15:44 GMT</pubDate>
-      
-      <description>&lt;h3 id=&quot;问题-在daemon-json中配置hosts后无法启动docker&quot;&gt;&lt;a href=&quot;#问题-在daemon-json中配置hosts后无法启动docker&quot; class=&quot;headerlink&quot; title=&quot;问题:在daemon.json中配置hosts后无法启动docker&quot;&gt;&lt;/a&gt;问题:在&lt;code&gt;daemon.json&lt;/code&gt;中配置&lt;code&gt;hosts&lt;/code&gt;后无法启动&lt;code&gt;docker&lt;/code&gt;&lt;/h3&gt;&lt;p&gt;  我正在尝试使用配置文件 &lt;code&gt;/etc/docker/daemon.json&lt;/code&gt;:&lt;/p&gt;
-&lt;pre class=&quot;line-numbers language-none&quot;&gt;&lt;code class=&quot;language-none&quot;&gt;{
-  &quot;debug&quot;: true,
-  &quot;hosts&quot;: [&quot;tcp://0.0.0.0:1234&quot;, &quot;unix:///var/run/docker.sock&quot;],
-  &quot;dns&quot;  : [&quot;8.8.8.8&quot;,&quot;8.8.4.4&quot;]
+      <description>
+        <![CDATA[<h3 id="问题-在daemon-json中配置hosts后无法启动docker"><a href="#问题-在daemon-json中配置hosts后无法启动docker" class="headerlink" title="问题:在daemon.json中配置hosts后无法启动docker"></a>问题:在<code>daemon.json</code>中配置<code>hosts</code>后无法启动<code>docker</code></h3><p>  我正在尝试使用配置文件 <code>/etc/docker/daemon.json</code>:</p>
+<pre class="line-numbers language-none"><code class="language-none">{
+  "debug": true,
+  "hosts": ["tcp://0.0.0.0:1234", "unix:///var/run/docker.sock"],
+  "dns"  : ["8.8.8.8","8.8.4.4"]
 }
-&lt;span aria-hidden=&quot;true&quot; class=&quot;line-numbers-rows&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</description>
-      
-      
-      
-      
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>]]>
+      </description>
+      <author>leeze</author>
       <category domain="https://www.xiaosige.com/categories/Docker/">Docker</category>
-      
-      
       <category domain="https://www.xiaosige.com/tags/Docker/">Docker</category>
-      
-      
-      <comments>https://www.xiaosige.com/post/257c64af.html#disqus_thread</comments>
-      
+      <pubDate>Wed, 14 May 2025 15:15:44 GMT</pubDate>
     </item>
-    
     <item>
       <title>Linux brctl 安装</title>
       <link>https://www.xiaosige.com/post/8eeb1ff4.html</link>
-      <guid>https://www.xiaosige.com/post/8eeb1ff4.html</guid>
-      <pubDate>Thu, 05 Sep 2024 04:11:40 GMT</pubDate>
-      
-      <description>&lt;p&gt;&amp;nbsp;&amp;nbsp;&lt;code&gt;CentOS8&lt;/code&gt;中&lt;code&gt;不能&lt;/code&gt;直接通过&lt;code&gt;yum&lt;/code&gt;安装&lt;code&gt;bridge-utils&lt;/code&gt;的问题。通过手动下载并安装&lt;code&gt;rpm&lt;/code&gt;包，或者使用&lt;code&gt;nmcli&lt;/code&gt;、&lt;code&gt;bridge&lt;/code&gt;或&lt;code&gt;CentOS Cockpit UI&lt;/code&gt;来管理网桥。&lt;/p&gt;</description>
-      
-      
-      
-      
+      <description>
+        <![CDATA[<p>&nbsp;&nbsp;<code>CentOS8</code>中<code>不能</code>直接通过<code>yum</code>安装<code>bridge-utils</code>的问题。通过手动下载并安装<code>rpm</code>包，或者使用<code>nmcli</code>、<code>bridge</code>或<code>CentOS Cockpit UI</code>来管理网桥。</p>]]>
+      </description>
+      <author>leeze</author>
       <category domain="https://www.xiaosige.com/categories/Linux/">Linux</category>
-      
-      
       <category domain="https://www.xiaosige.com/tags/Linux/">Linux</category>
-      
-      
-      <comments>https://www.xiaosige.com/post/8eeb1ff4.html#disqus_thread</comments>
-      
+      <pubDate>Thu, 05 Sep 2024 04:11:40 GMT</pubDate>
     </item>
-    
     <item>
       <title>【Docker】之Harbor私有镜像仓库</title>
       <link>https://www.xiaosige.com/post/e3fb4d65.html</link>
-      <guid>https://www.xiaosige.com/post/e3fb4d65.html</guid>
-      <pubDate>Fri, 24 Nov 2023 00:35:50 GMT</pubDate>
-      
-      <description>&lt;h2 id=&quot;安装harbor之前先安装docker&quot;&gt;&lt;a href=&quot;#安装harbor之前先安装docker&quot; class=&quot;headerlink&quot; title=&quot;安装harbor之前先安装docker&quot;&gt;&lt;/a&gt;安装harbor之前先安装docker&lt;/h2&gt;&lt;h3 id=&quot;准备&quot;&gt;&lt;a href=&quot;#准备&quot; class=&quot;headerlink&quot; title=&quot;准备&quot;&gt;&lt;/a&gt;准备&lt;/h3&gt;&lt;h4 id=&quot;禁用iptables和firewalld服务&quot;&gt;&lt;a href=&quot;#禁用iptables和firewalld服务&quot; class=&quot;headerlink&quot; title=&quot;禁用iptables和firewalld服务&quot;&gt;&lt;/a&gt;禁用iptables和firewalld服务&lt;/h4&gt;&lt;pre class=&quot;line-numbers language-bash&quot; data-language=&quot;bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;token punctuation&quot;&gt;[&lt;/span&gt;root@master ~&lt;span class=&quot;token punctuation&quot;&gt;]&lt;/span&gt;&lt;span class=&quot;token comment&quot;&gt;# systemctl stop firewalld&lt;/span&gt;
-&lt;span class=&quot;token punctuation&quot;&gt;[&lt;/span&gt;root@master ~&lt;span class=&quot;token punctuation&quot;&gt;]&lt;/span&gt;&lt;span class=&quot;token comment&quot;&gt;# systemctl disable firewalld&lt;/span&gt;
-&lt;span class=&quot;token punctuation&quot;&gt;[&lt;/span&gt;root@master ~&lt;span class=&quot;token punctuation&quot;&gt;]&lt;/span&gt;&lt;span class=&quot;token comment&quot;&gt;# systemctl stop iptables&lt;/span&gt;
-&lt;span class=&quot;token punctuation&quot;&gt;[&lt;/span&gt;root@master ~&lt;span class=&quot;token punctuation&quot;&gt;]&lt;/span&gt;&lt;span class=&quot;token comment&quot;&gt;# systemctl disable iptables&lt;/span&gt;
-&lt;span class=&quot;token punctuation&quot;&gt;[&lt;/span&gt;root@master ~&lt;span class=&quot;token punctuation&quot;&gt;]&lt;/span&gt;&lt;span class=&quot;token comment&quot;&gt;#  iptables -F  #清空防火墙规则&lt;/span&gt;&lt;span aria-hidden=&quot;true&quot; class=&quot;line-numbers-rows&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</description>
-      
-      
-      
-      
+      <description>
+        <![CDATA[<h2 id="安装harbor之前先安装docker"><a href="#安装harbor之前先安装docker" class="headerlink" title="安装harbor之前先安装docker"></a>安装harbor之前先安装docker</h2><h3 id="准备"><a href="#准备" class="headerlink" title="准备"></a>准备</h3><h4 id="禁用iptables和firewalld服务"><a href="#禁用iptables和firewalld服务" class="headerlink" title="禁用iptables和firewalld服务"></a>禁用iptables和firewalld服务</h4><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token punctuation">[</span>root@master ~<span class="token punctuation">]</span><span class="token comment"># systemctl stop firewalld</span>
+<span class="token punctuation">[</span>root@master ~<span class="token punctuation">]</span><span class="token comment"># systemctl disable firewalld</span>
+<span class="token punctuation">[</span>root@master ~<span class="token punctuation">]</span><span class="token comment"># systemctl stop iptables</span>
+<span class="token punctuation">[</span>root@master ~<span class="token punctuation">]</span><span class="token comment"># systemctl disable iptables</span>
+<span class="token punctuation">[</span>root@master ~<span class="token punctuation">]</span><span class="token comment">#  iptables -F  #清空防火墙规则</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>]]>
+      </description>
+      <author>leeze</author>
       <category domain="https://www.xiaosige.com/categories/Docker/">Docker</category>
-      
-      
       <category domain="https://www.xiaosige.com/tags/Harbor/">Harbor</category>
-      
-      
-      <comments>https://www.xiaosige.com/post/e3fb4d65.html#disqus_thread</comments>
-      
+      <pubDate>Fri, 24 Nov 2023 00:35:50 GMT</pubDate>
     </item>
-    
     <item>
       <title>Mac/Linux之使用Jenv切换java版本</title>
       <link>https://www.xiaosige.com/post/2cab5b52.html</link>
-      <guid>https://www.xiaosige.com/post/2cab5b52.html</guid>
-      <pubDate>Wed, 27 Sep 2023 07:19:22 GMT</pubDate>
-      
-      <description>&lt;img data-src=&quot;/post/2cab5b52/jenv.png&quot; style=&quot;height:260px;box-shadow:none!important;&quot;&gt;</description>
-      
-      
-      
-      
+      <description>
+        <![CDATA[<img src="/post/2cab5b52/jenv.webp" style="height:260px;box-shadow:none!important;">]]>
+      </description>
+      <author>leeze</author>
       <category domain="https://www.xiaosige.com/categories/Linux/">Linux</category>
-      
       <category domain="https://www.xiaosige.com/categories/Linux/Mac/">Mac</category>
-      
-      
       <category domain="https://www.xiaosige.com/tags/Jdk/">Jdk</category>
-      
-      
-      <comments>https://www.xiaosige.com/post/2cab5b52.html#disqus_thread</comments>
-      
+      <pubDate>Wed, 27 Sep 2023 07:19:22 GMT</pubDate>
     </item>
-    
     <item>
       <title>docker-compose搭建 mysql8 主从</title>
       <link>https://www.xiaosige.com/post/6358151c.html</link>
-      <guid>https://www.xiaosige.com/post/6358151c.html</guid>
-      <pubDate>Sun, 07 May 2023 07:47:51 GMT</pubDate>
-      
-      <description>&lt;h3 id=&quot;简介&quot;&gt;&lt;a href=&quot;#简介&quot; class=&quot;headerlink&quot; title=&quot;简介&quot;&gt;&lt;/a&gt;简介&lt;/h3&gt;&lt;div class=&quot;note success no-icon&quot;&gt;&lt;p&gt;我这里模拟了一台服务器，开启了&lt;code&gt;两&lt;/code&gt;个mysql8的&lt;code&gt;容器&lt;/code&gt;，一个作为&lt;code&gt;主&lt;/code&gt;，一个作为&lt;code&gt;从&lt;/code&gt;。&lt;/p&gt;
-&lt;/div&gt;</description>
-      
-      
-      
-      
+      <description>
+        <![CDATA[<h3 id="简介"><a href="#简介" class="headerlink" title="简介"></a>简介</h3><div class="note success no-icon"><p>我这里模拟了一台服务器，开启了<code>两</code>个mysql8的<code>容器</code>，一个作为<code>主</code>，一个作为<code>从</code>。</p>
+</div>]]>
+      </description>
+      <author>leeze</author>
       <category domain="https://www.xiaosige.com/categories/Docker/">Docker</category>
-      
-      
       <category domain="https://www.xiaosige.com/tags/MySQL/">MySQL</category>
-      
-      
-      <comments>https://www.xiaosige.com/post/6358151c.html#disqus_thread</comments>
-      
+      <pubDate>Sun, 07 May 2023 07:47:51 GMT</pubDate>
     </item>
-    
     <item>
       <title>Nginx 性能优化</title>
       <link>https://www.xiaosige.com/post/31a3358a.html</link>
-      <guid>https://www.xiaosige.com/post/31a3358a.html</guid>
-      <pubDate>Sat, 15 Oct 2022 17:12:16 GMT</pubDate>
-      
-        
-        
-          
-          
-      <description>&lt;link rel=&quot;stylesheet&quot; href=&quot;/css/spoiler.css&quot; type=&quot;text/css&quot;&gt;&lt;script src=&quot;/js/spoiler.js&quot; type=&quot;text/javascript&quot;</description>
-          
-        
-      
-      
-      
-      
+      <author>leeze</author>
       <category domain="https://www.xiaosige.com/categories/Nginx/">Nginx</category>
-      
-      
       <category domain="https://www.xiaosige.com/tags/Nginx/">Nginx</category>
-      
-      
-      <comments>https://www.xiaosige.com/post/31a3358a.html#disqus_thread</comments>
-      
+      <pubDate>Sat, 15 Oct 2022 17:12:16 GMT</pubDate>
     </item>
-    
     <item>
       <title>Centos8系统调优参数配置</title>
       <link>https://www.xiaosige.com/post/6a427f76.html</link>
-      <guid>https://www.xiaosige.com/post/6a427f76.html</guid>
-      <pubDate>Sat, 15 Oct 2022 10:45:14 GMT</pubDate>
-      
-      <description>&lt;h3 id=&quot;临时设置&quot;&gt;&lt;a href=&quot;#临时设置&quot; class=&quot;headerlink&quot; title=&quot;临时设置&quot;&gt;&lt;/a&gt;临时设置&lt;/h3&gt;&lt;h4 id=&quot;最大虚拟内存&quot;&gt;&lt;a href=&quot;#最大虚拟内存&quot; class=&quot;headerlink&quot; title=&quot;最大虚拟内存&quot;&gt;&lt;/a&gt;最大虚拟内存&lt;/h4&gt;&lt;pre class=&quot;line-numbers language-bash&quot; data-language=&quot;bash&quot;&gt;&lt;code class=&quot;language-bash&quot;&gt;&lt;span class=&quot;token punctuation&quot;&gt;[&lt;/span&gt;root@Sonnarqube-dev ~&lt;span class=&quot;token punctuation&quot;&gt;]&lt;/span&gt;&lt;span class=&quot;token comment&quot;&gt;# sysctl -w vm.max_map_count=262144&lt;/span&gt;
+      <description>
+        <![CDATA[<h3 id="临时设置"><a href="#临时设置" class="headerlink" title="临时设置"></a>临时设置</h3><h4 id="最大虚拟内存"><a href="#最大虚拟内存" class="headerlink" title="最大虚拟内存"></a>最大虚拟内存</h4><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token punctuation">[</span>root@Sonnarqube-dev ~<span class="token punctuation">]</span><span class="token comment"># sysctl -w vm.max_map_count=262144</span>
 执行结果
-vm.max_map_count &lt;span class=&quot;token operator&quot;&gt;=&lt;/span&gt; &lt;span class=&quot;token number&quot;&gt;262144&lt;/span&gt;&lt;span aria-hidden=&quot;true&quot; class=&quot;line-numbers-rows&quot;&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;</description>
-      
-      
-      
-      
+vm.max_map_count <span class="token operator">=</span> <span class="token number">262144</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>]]>
+      </description>
+      <author>leeze</author>
       <category domain="https://www.xiaosige.com/categories/Linux/">Linux</category>
-      
-      
       <category domain="https://www.xiaosige.com/tags/Linux/">Linux</category>
-      
-      
-      <comments>https://www.xiaosige.com/post/6a427f76.html#disqus_thread</comments>
-      
+      <pubDate>Sat, 15 Oct 2022 10:45:14 GMT</pubDate>
     </item>
-    
     <item>
       <title>Centos8 安装 OPENJDK</title>
       <link>https://www.xiaosige.com/post/f6a4d884.html</link>
-      <guid>https://www.xiaosige.com/post/f6a4d884.html</guid>
-      <pubDate>Sat, 15 Oct 2022 10:02:33 GMT</pubDate>
-      
-      <description>&lt;img data-src=&quot;/post/f6a4d884/openjdk.png&quot; style=&quot;box-shadow:none!important;&quot;&gt;</description>
-      
-      
-      
-      
+      <description>
+        <![CDATA[<img src="/post/f6a4d884/openjdk.webp" style="box-shadow:none!important;">]]>
+      </description>
+      <author>leeze</author>
       <category domain="https://www.xiaosige.com/categories/Linux/">Linux</category>
-      
-      
       <category domain="https://www.xiaosige.com/tags/Jdk/">Jdk</category>
-      
-      
-      <comments>https://www.xiaosige.com/post/f6a4d884.html#disqus_thread</comments>
-      
+      <pubDate>Sat, 15 Oct 2022 10:02:33 GMT</pubDate>
     </item>
-    
     <item>
       <title>Centos8 安装VNC配置远程连接</title>
       <link>https://www.xiaosige.com/post/90c0ce10.html</link>
-      <guid>https://www.xiaosige.com/post/90c0ce10.html</guid>
-      <pubDate>Sat, 15 Oct 2022 08:56:42 GMT</pubDate>
-      
-      <description>&lt;img data-src=&quot;/post/90c0ce10/vnc001.png&quot; style=&quot;height:260px;box-shadow:none!important;&quot;&gt;</description>
-      
-      
-      
-      
+      <description>
+        <![CDATA[<img src="/post/90c0ce10/vnc001.webp" style="height:260px;box-shadow:none!important;">]]>
+      </description>
+      <author>leeze</author>
       <category domain="https://www.xiaosige.com/categories/Centos/">Centos</category>
-      
-      
       <category domain="https://www.xiaosige.com/tags/VNC/">VNC</category>
-      
-      
-      <comments>https://www.xiaosige.com/post/90c0ce10.html#disqus_thread</comments>
-      
+      <pubDate>Sat, 15 Oct 2022 08:56:42 GMT</pubDate>
     </item>
-    
     <item>
       <title>【Docker】之安装 ElasticSearch集群</title>
       <link>https://www.xiaosige.com/post/65899326.html</link>
-      <guid>https://www.xiaosige.com/post/65899326.html</guid>
-      <pubDate>Thu, 13 Oct 2022 11:06:38 GMT</pubDate>
-      
-      <description>&lt;img data-src=&quot;/post/65899326/elk001.png&quot; style=&quot;box-shadow:none!important;&quot;&gt;</description>
-      
-      
-      
-      
+      <description>
+        <![CDATA[<img src="/post/65899326/elk001.webp" style="box-shadow:none!important;">]]>
+      </description>
+      <author>leeze</author>
       <category domain="https://www.xiaosige.com/categories/Docker/">Docker</category>
-      
-      
       <category domain="https://www.xiaosige.com/tags/ElasticSearch/">ElasticSearch</category>
-      
-      
-      <comments>https://www.xiaosige.com/post/65899326.html#disqus_thread</comments>
-      
+      <pubDate>Thu, 13 Oct 2022 11:06:38 GMT</pubDate>
     </item>
-    
     <item>
       <title>Harbor企业级私服Docker镜像仓库搭建</title>
       <link>https://www.xiaosige.com/post/bd7f5796.html</link>
-      <guid>https://www.xiaosige.com/post/bd7f5796.html</guid>
-      <pubDate>Tue, 11 Oct 2022 17:09:59 GMT</pubDate>
-      
-      <description>&lt;img data-src=&quot;/post/bd7f5796/harbor-horizontal-color.png&quot; style=&quot;height:260px;width:100%;box-shadow:none!important;&quot;&gt;</description>
-      
-      
-      
-      
+      <description>
+        <![CDATA[<img src="/post/bd7f5796/harbor-horizontal-color.webp" style="height:260px;width:100%;box-shadow:none!important;">]]>
+      </description>
+      <author>leeze</author>
       <category domain="https://www.xiaosige.com/categories/Docker/">Docker</category>
-      
-      
       <category domain="https://www.xiaosige.com/tags/Harbor/">Harbor</category>
-      
-      
-      <comments>https://www.xiaosige.com/post/bd7f5796.html#disqus_thread</comments>
-      
+      <pubDate>Tue, 11 Oct 2022 17:09:59 GMT</pubDate>
     </item>
-    
     <item>
       <title>Fail2ban，解决网站被扫描、CC攻击、ssh暴力破解、防爬虫等问题</title>
       <link>https://www.xiaosige.com/post/a8e858c0.html</link>
-      <guid>https://www.xiaosige.com/post/a8e858c0.html</guid>
-      <pubDate>Tue, 11 Oct 2022 01:04:02 GMT</pubDate>
-      
-      <description>&lt;img data-src=&quot;/post/a8e858c0/fail2ban002.png&quot; style=&quot;box-shadow:none!important;&quot;&gt;</description>
-      
-      
-      
-      
+      <description>
+        <![CDATA[<img src="/post/a8e858c0/fail2ban002.webp" style="box-shadow:none!important;">]]>
+      </description>
+      <author>leeze</author>
       <category domain="https://www.xiaosige.com/categories/Linux/">Linux</category>
-      
-      
       <category domain="https://www.xiaosige.com/tags/Fail2ban/">Fail2ban</category>
-      
-      
-      <comments>https://www.xiaosige.com/post/a8e858c0.html#disqus_thread</comments>
-      
+      <pubDate>Tue, 11 Oct 2022 01:04:02 GMT</pubDate>
     </item>
-    
     <item>
       <title>【Docker】之 Traefik 安装部署</title>
       <link>https://www.xiaosige.com/post/36ac4c26.html</link>
-      <guid>https://www.xiaosige.com/post/36ac4c26.html</guid>
-      <pubDate>Mon, 10 Oct 2022 21:37:02 GMT</pubDate>
-      
-      <description>&lt;img data-src=&quot;/post/36ac4c26/traefik003.png&quot; style=&quot;height:200px;box-shadow:none!important;&quot;&gt;</description>
-      
-      
-      
-      
+      <description>
+        <![CDATA[<img src="/post/36ac4c26/traefik003.webp" style="height:200px;box-shadow:none!important;">]]>
+      </description>
+      <author>leeze</author>
       <category domain="https://www.xiaosige.com/categories/Docker/">Docker</category>
-      
-      
       <category domain="https://www.xiaosige.com/tags/Traefik/">Traefik</category>
-      
-      
-      <comments>https://www.xiaosige.com/post/36ac4c26.html#disqus_thread</comments>
-      
+      <pubDate>Mon, 10 Oct 2022 21:37:02 GMT</pubDate>
     </item>
-    
     <item>
       <title>AnolisOS 8 安装 EPEL源</title>
       <link>https://www.xiaosige.com/post/fbedfa68.html</link>
-      <guid>https://www.xiaosige.com/post/fbedfa68.html</guid>
-      <pubDate>Sat, 08 Oct 2022 15:37:34 GMT</pubDate>
-      
-      <description>&lt;p&gt;  本文以 AnolisOS 8.4 为例。在首次开机运行系统后一般都需要进行以下 3 个步骤：&lt;/p&gt;</description>
-      
-      
-      
-      
+      <description>
+        <![CDATA[<p>  本文以 AnolisOS 8.4 为例。在首次开机运行系统后一般都需要进行以下 3 个步骤：</p>]]>
+      </description>
+      <author>leeze</author>
       <category domain="https://www.xiaosige.com/categories/AnolisOS/">AnolisOS</category>
-      
-      
       <category domain="https://www.xiaosige.com/tags/EPEL%E6%BA%90/">EPEL源</category>
-      
-      
-      <comments>https://www.xiaosige.com/post/fbedfa68.html#disqus_thread</comments>
-      
+      <pubDate>Sat, 08 Oct 2022 15:37:34 GMT</pubDate>
     </item>
-    
     <item>
       <title>实现ssh登录，显示图形化</title>
       <link>https://www.xiaosige.com/post/8c6a122c.html</link>
-      <guid>https://www.xiaosige.com/post/8c6a122c.html</guid>
-      <pubDate>Wed, 24 Aug 2022 14:47:01 GMT</pubDate>
-      
-      <description>&lt;h3 id=&quot;概述&quot;&gt;&lt;a href=&quot;#概述&quot; class=&quot;headerlink&quot; title=&quot;概述&quot;&gt;&lt;/a&gt;概述&lt;/h3&gt;&lt;div class=&quot;note success no-icon&quot;&gt;&lt;p&gt;  平时ssh登录到Linux服务器都是在命令行下进行操作的，简单高效。但是有些时候，需要配置一些Linux系统下的图形化软件的参数，ssh登录到Linux服务器后，就需要显示图形化界面了。&lt;/p&gt;
-&lt;/div&gt;</description>
-      
-      
-      
-      
+      <description>
+        <![CDATA[<h3 id="概述"><a href="#概述" class="headerlink" title="概述"></a>概述</h3><div class="note success no-icon"><p>  平时ssh登录到Linux服务器都是在命令行下进行操作的，简单高效。但是有些时候，需要配置一些Linux系统下的图形化软件的参数，ssh登录到Linux服务器后，就需要显示图形化界面了。</p>
+</div>]]>
+      </description>
+      <author>leeze</author>
       <category domain="https://www.xiaosige.com/categories/Linux/">Linux</category>
-      
-      
       <category domain="https://www.xiaosige.com/tags/ssh/">ssh</category>
-      
-      
-      <comments>https://www.xiaosige.com/post/8c6a122c.html#disqus_thread</comments>
-      
+      <pubDate>Wed, 24 Aug 2022 14:47:01 GMT</pubDate>
     </item>
-    
     <item>
       <title>一些linux命令</title>
       <link>https://www.xiaosige.com/post/90c0e048.html</link>
-      <guid>https://www.xiaosige.com/post/90c0e048.html</guid>
-      <pubDate>Sun, 21 Aug 2022 14:45:25 GMT</pubDate>
-      
-      <description>&lt;h3 id=&quot;查询程序占用内存情况&quot;&gt;&lt;a href=&quot;#查询程序占用内存情况&quot; class=&quot;headerlink&quot; title=&quot;查询程序占用内存情况&quot;&gt;&lt;/a&gt;查询程序占用内存情况&lt;/h3&gt;</description>
-      
-      
-      
-      
+      <description>
+        <![CDATA[<h3 id="查询程序占用内存情况"><a href="#查询程序占用内存情况" class="headerlink" title="查询程序占用内存情况"></a>查询程序占用内存情况</h3>]]>
+      </description>
+      <author>leeze</author>
       <category domain="https://www.xiaosige.com/categories/Linux/">Linux</category>
-      
-      
       <category domain="https://www.xiaosige.com/tags/Shell/">Shell</category>
-      
-      
-      <comments>https://www.xiaosige.com/post/90c0e048.html#disqus_thread</comments>
-      
+      <pubDate>Sun, 21 Aug 2022 14:45:25 GMT</pubDate>
     </item>
-    
     <item>
       <title>将SSH多次登录失败的IP加入黑名单</title>
       <link>https://www.xiaosige.com/post/2317c1ec.html</link>
-      <guid>https://www.xiaosige.com/post/2317c1ec.html</guid>
-      <pubDate>Sun, 21 Aug 2022 14:31:45 GMT</pubDate>
-      
-      <description>&lt;h3 id=&quot;前言&quot;&gt;&lt;a href=&quot;#前言&quot; class=&quot;headerlink&quot; title=&quot;前言&quot;&gt;&lt;/a&gt;前言&lt;/h3&gt;&lt;p&gt;  这次记录的是将SSH多次登录失败的IP加入黑名单的过程。&lt;/p&gt;</description>
-      
-      
-      
-      
+      <description>
+        <![CDATA[<h3 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h3><p>  这次记录的是将SSH多次登录失败的IP加入黑名单的过程。</p>]]>
+      </description>
+      <author>leeze</author>
       <category domain="https://www.xiaosige.com/categories/Linux/">Linux</category>
-      
-      
       <category domain="https://www.xiaosige.com/tags/ssh/">ssh</category>
-      
-      
-      <comments>https://www.xiaosige.com/post/2317c1ec.html#disqus_thread</comments>
-      
+      <pubDate>Sun, 21 Aug 2022 14:31:45 GMT</pubDate>
     </item>
-    
     <item>
       <title>Javascript常用API</title>
       <link>https://www.xiaosige.com/post/3ab80769.html</link>
-      <guid>https://www.xiaosige.com/post/3ab80769.html</guid>
-      <pubDate>Sun, 21 Aug 2022 14:18:22 GMT</pubDate>
-      
-      <description>&lt;p&gt;   日常&lt;code&gt;数组 (array)&lt;/code&gt;,&lt;code&gt;对象&lt;/code&gt;的使用。&lt;/p&gt;</description>
-      
-      
-      
-      
+      <description>
+        <![CDATA[<p>   日常<code>数组 (array)</code>,<code>对象</code>的使用。</p>]]>
+      </description>
+      <author>leeze</author>
       <category domain="https://www.xiaosige.com/categories/JavaScript/">JavaScript</category>
-      
-      
       <category domain="https://www.xiaosige.com/tags/Api/">Api</category>
-      
-      
-      <comments>https://www.xiaosige.com/post/3ab80769.html#disqus_thread</comments>
-      
+      <pubDate>Sun, 21 Aug 2022 14:18:22 GMT</pubDate>
     </item>
-    
     <item>
       <title>Javascript 常用工具</title>
       <link>https://www.xiaosige.com/post/942c8adb.html</link>
-      <guid>https://www.xiaosige.com/post/942c8adb.html</guid>
-      <pubDate>Sun, 21 Aug 2022 13:44:52 GMT</pubDate>
-      
-      <description>&lt;p&gt;   日常经常使用的&lt;code&gt;JS校验&lt;/code&gt;集合。&lt;/p&gt;</description>
-      
-      
-      
-      
+      <description>
+        <![CDATA[<p>   日常经常使用的<code>JS校验</code>集合。</p>]]>
+      </description>
+      <author>leeze</author>
       <category domain="https://www.xiaosige.com/categories/JavaScript/">JavaScript</category>
-      
-      
       <category domain="https://www.xiaosige.com/tags/Tool/">Tool</category>
-      
-      
-      <comments>https://www.xiaosige.com/post/942c8adb.html#disqus_thread</comments>
-      
+      <pubDate>Sun, 21 Aug 2022 13:44:52 GMT</pubDate>
     </item>
-    
     <item>
       <title>JavaScript console 小技巧</title>
       <link>https://www.xiaosige.com/post/aa6079f.html</link>
-      <guid>https://www.xiaosige.com/post/aa6079f.html</guid>
-      <pubDate>Sun, 21 Aug 2022 13:34:08 GMT</pubDate>
-      
-      <description>&lt;p&gt;   &lt;code&gt;Js&lt;/code&gt; 的 &lt;code&gt;consolege&lt;/code&gt;格式输出。&lt;/p&gt;</description>
-      
-      
-      
-      
+      <description>
+        <![CDATA[<p>   <code>Js</code> 的 <code>consolege</code>格式输出。</p>]]>
+      </description>
+      <author>leeze</author>
       <category domain="https://www.xiaosige.com/categories/JavaScript/">JavaScript</category>
-      
-      
       <category domain="https://www.xiaosige.com/tags/Console/">Console</category>
-      
-      
-      <comments>https://www.xiaosige.com/post/aa6079f.html#disqus_thread</comments>
-      
+      <pubDate>Sun, 21 Aug 2022 13:34:08 GMT</pubDate>
     </item>
-    
   </channel>
 </rss>

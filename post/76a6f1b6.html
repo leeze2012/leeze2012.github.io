@@ -4,7 +4,7 @@
   <!-- hexo-inject:begin --><!-- hexo-inject:end --><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width">
 <meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 5.4.2">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
 
   <link rel="apple-touch-icon" sizes="180x180" href="https://static.xiaosige.com/img/favicon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="https://static.xiaosige.com/img/favicon.png">
@@ -649,7 +649,7 @@ canvas#canvas {
         <i class="far fa-file-word"></i>
       </span>
       <span class="post-meta-item-text">本文字数：</span>
-      <span>2.3k</span>
+      <span>2.2k</span>
     </span>
     <span class="post-meta-item" title="阅读时长">
       <span class="post-meta-item-icon">
@@ -692,7 +692,9 @@ canvas#canvas {
 <span class="token number">2021</span>-12-08 <span class="token number">17</span>:21:43 WARNING: COMMAND_FAILED: <span class="token string">'/usr/sbin/iptables -w10 -D FORWARD -i br-7407bd71b6f0 -o br-7407bd71b6f0 -j DROP'</span> failed: iptables: Bad rule <span class="token punctuation">(</span>does a matching rule exist <span class="token keyword">in</span> that chain?<span class="token punctuation">)</span>.<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 
 <h3 id="解决"><a href="#解决" class="headerlink" title="解决"></a>解决</h3><ol>
-<li>将firewalld换成iptables（推荐）<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment">#查看firewalld是否启用</span>
+<li>将firewalld换成iptables（推荐）</li>
+</ol>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment">#查看firewalld是否启用</span>
 systemctl status firewalld
 <span class="token comment">#停止firewalld</span>
 systemctl stop firewalld
@@ -707,31 +709,42 @@ systemctl restart iptables
 <span class="token comment">#设置开机自启</span>
 systemctl <span class="token builtin class-name">enable</span> iptables
 <span class="token comment">#重启docker</span>
-systemctl restart <span class="token function">docker</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></li>
-<li>关闭防火墙(不推荐)<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment">#查看firewalld是否启用</span>
+systemctl restart <span class="token function">docker</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<ol start="2">
+<li>关闭防火墙(不推荐)</li>
+</ol>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment">#查看firewalld是否启用</span>
 systemctl status firewalld
 <span class="token comment">#停止firewalld</span>
 systemctl stop firewalld
 <span class="token comment">#禁用firewalld（否则重启系统后会再次启动）</span>
-systemctl disable firewalld<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></li>
-<li>修改<code>daemon.json</code><br>  在 <code>/etc/docker/daemon.json</code> 文件中添加<code> "iptables": false</code><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token punctuation">{</span>
+systemctl disable firewalld<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<ol start="3">
+<li>修改<code>daemon.json</code><br>  在 <code>/etc/docker/daemon.json</code> 文件中添加<code> "iptables": false</code></li>
+</ol>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token punctuation">{</span>
     <span class="token string">"registry-mirrors"</span><span class="token builtin class-name">:</span> <span class="token punctuation">[</span><span class="token string">"http://hub-mirror.c.163.com"</span><span class="token punctuation">]</span>,
         <span class="token string">"iptables"</span><span class="token builtin class-name">:</span> <span class="token boolean">false</span>
 <span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
-  然后:<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">systemctl daemon-reload
-systemctl restart <span class="token function">docker</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></li>
-<li>修改<code>docker.service</code><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">vi</span> /usr/lib/systemd/system/docker.service
+<p>  然后:</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">systemctl daemon-reload
+systemctl restart <span class="token function">docker</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<ol start="4">
+<li>修改<code>docker.service</code></li>
+</ol>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">vi</span> /usr/lib/systemd/system/docker.service
 
 <span class="token comment"># 找到 ExecStart=/usr/bin/dockerd -H tcp://127.0.0.1:2375 -H unix://var/run/docker.sock 在中间添加 --iptables=false</span>
 
 <span class="token assign-left variable">ExecStart</span><span class="token operator">=</span>/usr/bin/dockerd <span class="token parameter variable">--iptables</span><span class="token operator">=</span>false <span class="token parameter variable">-H</span> tcp://127.0.0.1:2375 <span class="token parameter variable">-H</span> unix://var/run/docker.sock<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
-  然后:<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">systemctl daemon-reload
-systemctl restart <span class="token function">docker</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></li>
-</ol>
+<p>  然后:</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">systemctl daemon-reload
+systemctl restart <span class="token function">docker</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+
 <h3 id="PS"><a href="#PS" class="headerlink" title="PS"></a>PS</h3><blockquote>
 <p><a target="_blank" rel="noopener" href="https://www.h3399.cn/202008/779160.html">解 docker 容器端口绕过 firewall,centos7 的防火墙不能控制 docker 容器端口的问题</a><br><a target="_blank" rel="noopener" href="https://www.hm1006.cn/archives/centos7firewall-docker">Centos7 firewall 和 docker冲突解决</a></p>
 </blockquote>
-<link rel="stylesheet" href="/css/spoiler.css" type="text/css"><script src="/js/spoiler.js" type="text/javascript" async></script>
+
     </div>
 
     
@@ -842,13 +855,13 @@ systemctl restart <span class="token function">docker</span><span aria-hidden="t
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="站点总字数">435k</span>
+    <span title="站点总字数">415k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="站点阅读时长">6:35</span>
+    <span title="站点阅读时长">6:18</span>
   </span>
 </div>
 <div class="busuanzi-count">

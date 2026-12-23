@@ -4,7 +4,7 @@
   <!-- hexo-inject:begin --><!-- hexo-inject:end --><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width">
 <meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 5.4.2">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
 
   <link rel="apple-touch-icon" sizes="180x180" href="https://static.xiaosige.com/img/favicon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="https://static.xiaosige.com/img/favicon.png">
@@ -662,14 +662,14 @@ canvas#canvas {
         <i class="far fa-file-word"></i>
       </span>
       <span class="post-meta-item-text">本文字数：</span>
-      <span>1.7k</span>
+      <span>1.5k</span>
     </span>
     <span class="post-meta-item" title="阅读时长">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">阅读时长 &asymp;</span>
-      <span>2 分钟</span>
+      <span>1 分钟</span>
     </span>
 </div>
 
@@ -690,34 +690,45 @@ canvas#canvas {
 <li>注：以下指令均在宿主Linux系统中运行，而非容器中</li>
 </ul>
 <ol>
-<li>方法1. 关闭防火墙(不推荐)<br>  关闭防火墙后需重启docker，否则会报错<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">systemctl stop firewalld
-systemctl restart <span class="token function">docker</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></li>
-<li>方法2. 宿主机防火墙开启伪装IP功能<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">// https://www.cnblogs.com/architectforest/p/12389218.html
+<li>方法1. 关闭防火墙(不推荐)<br>  关闭防火墙后需重启docker，否则会报错</li>
+</ol>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">systemctl stop firewalld
+systemctl restart <span class="token function">docker</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<ol start="2">
+<li>方法2. 宿主机防火墙开启伪装IP功能</li>
+</ol>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">// https://www.cnblogs.com/architectforest/p/12389218.html
 firewall-cmd <span class="token parameter variable">--zone</span><span class="token operator">=</span>public --add-masquerade <span class="token parameter variable">--permanent</span>
 firewall-cmd <span class="token parameter variable">--reload</span>
 systemctl restart firewalld
 systemctl restart <span class="token function">docker</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
-  还看到另一个方法，未测试有效性，先放在这里<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">// https://blog.csdn.net/mostone/article/details/105815866
+<p>  还看到另一个方法，未测试有效性，先放在这里</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">// https://blog.csdn.net/mostone/article/details/105815866
 // 将网络接口 docker0 加入 trusted zone
 firewall-cmd <span class="token parameter variable">--permanent</span> <span class="token parameter variable">--zone</span><span class="token operator">=</span>trusted --add-interface<span class="token operator">=</span>docker0
 
-firewall-cmd <span class="token parameter variable">--permanent</span> <span class="token parameter variable">--zone</span><span class="token operator">=</span>trusted --change-interface<span class="token operator">=</span>br-d2aa50162455<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre></li>
-<li>方法3. 通过host模式启动容器<br>  这是最简单的方法，容器启动即可直接访问外网，但是无法指定容器对外暴漏的端口，将使用默认端口。<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">docker</span> run <span class="token parameter variable">-it</span> <span class="token parameter variable">--net</span><span class="token operator">=</span>host centos<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></li>
+firewall-cmd <span class="token parameter variable">--permanent</span> <span class="token parameter variable">--zone</span><span class="token operator">=</span>trusted --change-interface<span class="token operator">=</span>br-d2aa50162455<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<ol start="3">
+<li>方法3. 通过host模式启动容器<br>  这是最简单的方法，容器启动即可直接访问外网，但是无法指定容器对外暴漏的端口，将使用默认端口。</li>
 </ol>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">docker</span> run <span class="token parameter variable">-it</span> <span class="token parameter variable">--net</span><span class="token operator">=</span>host centos<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+
 <br>
 
 <h3 id="补充"><a href="#补充" class="headerlink" title="补充"></a>补充</h3><ol>
-<li>今天部署docker又发现一个网络的问题，程序中给出的错误是<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">java.net.NoRouteToHostException: Host is unreachable <span class="token punctuation">(</span>Host unreachable<span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
-  在docker容器内ping宿主ip，可以ping通。 wget读取宿主8080端口（有效的）失败，提示<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">wget: can't connect to remote <span class="token function">host</span> <span class="token builtin class-name">:</span> Host is unreachable<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
-  又尝试wget读取baidu.com成功。所有十有八九问题又出在宿主防火墙上了。 解决方法：<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">firewall-cmd --add-rich-rule<span class="token operator">=</span><span class="token string">'rule family=ipv4 source address=172.20.0.0/16 accept'</span> <span class="token parameter variable">--permanent</span>
+<li>今天部署docker又发现一个网络的问题，程序中给出的错误是</li>
+</ol>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">java.net.NoRouteToHostException: Host is unreachable <span class="token punctuation">(</span>Host unreachable<span class="token punctuation">)</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p>  在docker容器内ping宿主ip，可以ping通。 wget读取宿主8080端口（有效的）失败，提示</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">wget: can't connect to remote <span class="token function">host</span> <span class="token builtin class-name">:</span> Host is unreachable<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p>  又尝试wget读取baidu.com成功。所有十有八九问题又出在宿主防火墙上了。 解决方法：</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">firewall-cmd --add-rich-rule<span class="token operator">=</span><span class="token string">'rule family=ipv4 source address=172.20.0.0/16 accept'</span> <span class="token parameter variable">--permanent</span>
 firewall-cmd <span class="token parameter variable">--reload</span>
 systemctl restart firewalld
 // 验证规则是否添加成功
 firewall-cmd --list-all<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
-  address对应docker容器的ip网段，如果没有添加–permanent防火墙重启后会失效（被坑了好几次）</li>
-<li>VMware和Docker容器无法ping通宿主（win10）<br>  方法1、宿主关闭防火墙<br>  方法2、宿主打开防火墙高级设置（或直接搜索“高级安全 Windows Defender 防火墙”）-入站规则 启用规则“文件和打印机共享(回显请求 - ICMPv4-In)”</li>
-</ol>
-<link rel="stylesheet" href="/css/spoiler.css" type="text/css"><script src="/js/spoiler.js" type="text/javascript" async></script>
+<p>  address对应docker容器的ip网段，如果没有添加–permanent防火墙重启后会失效（被坑了好几次）<br>2. VMware和Docker容器无法ping通宿主（win10）<br>     方法1、宿主关闭防火墙<br>     方法2、宿主打开防火墙高级设置（或直接搜索“高级安全 Windows Defender 防火墙”）-入站规则 启用规则“文件和打印机共享(回显请求 - ICMPv4-In)”</p>
+
     </div>
 
     
@@ -828,13 +839,13 @@ firewall-cmd --list-all<span aria-hidden="true" class="line-numbers-rows"><span>
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="站点总字数">435k</span>
+    <span title="站点总字数">415k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="站点阅读时长">6:35</span>
+    <span title="站点阅读时长">6:18</span>
   </span>
 </div>
 <div class="busuanzi-count">

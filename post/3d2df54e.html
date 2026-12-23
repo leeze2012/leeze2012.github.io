@@ -4,7 +4,7 @@
   <!-- hexo-inject:begin --><!-- hexo-inject:end --><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width">
 <meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 5.4.2">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
 
   <link rel="apple-touch-icon" sizes="180x180" href="https://static.xiaosige.com/img/favicon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="https://static.xiaosige.com/img/favicon.png">
@@ -649,7 +649,7 @@ canvas#canvas {
         <i class="far fa-file-word"></i>
       </span>
       <span class="post-meta-item-text">本文字数：</span>
-      <span>2k</span>
+      <span>1.9k</span>
     </span>
     <span class="post-meta-item" title="阅读时长">
       <span class="post-meta-item-icon">
@@ -670,35 +670,70 @@ canvas#canvas {
 <span id="more"></span>
 
 <h3 id="CentOS查看软件安装路径"><a href="#CentOS查看软件安装路径" class="headerlink" title="CentOS查看软件安装路径"></a>CentOS查看软件安装路径</h3><ol>
-<li>通过rpm查看<br>  查看软件是否安装。首先我们需要查看软件是否已经安装，或者说查看安装的软件包名称。如查找是否安装mysql<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">rpm</span> -qa<span class="token operator">|</span> <span class="token function">grep</span> mysql<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></li>
-<li>接着根据 rpm -ql 列出软件包安装的文件<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">rpm</span> <span class="token parameter variable">-ql</span> mysql-libs-5.1.71-1.e16.x86_64<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></li>
-<li>综合上述以上的问题，可以直接使用 rpm -qal |grep mysql 查看mysql所有安装包的文件存储位置<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">rpm</span> <span class="token parameter variable">-qal</span> <span class="token operator">|</span> <span class="token function">grep</span> mysql<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></li>
-<li>yum查找<br>  除了rpm 查询还可以通过yum search 查找对应可以安装的软件包<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">yum search mysql<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></li>
-<li>其他查找方法<br>  除了根据软件包来找文件位置之外，最常用的就是通过find查找某个关键字比如mysql所有包含mysql服务的文件路径<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">find</span> / <span class="token parameter variable">-name</span> mysql<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></li>
-<li>Which查找命令<br>  Which命令是通过 PATH环境变量查找可执行文件路径，用于查找指向这个命令所在的文件夹;<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">which</span> mysql<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
-  查找软件安装的目录</li>
-<li>Whereis命令和find类似，不过不同的是whereis是通过本地架构好的数据库索引查找会比较快。<br>  如果没有更新到数据库里面的文件或命令则无法查找到信息<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">whereis</span> mysql<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></li>
-<li>软件是否安装；例如：jenkins是否安装<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">rpm</span> <span class="token parameter variable">-q</span> <span class="token operator">|</span> <span class="token function">grep</span> jenkins<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></li>
-<li>可以直接使用 rpm -qal |grep mysql 查看mysql所有安装包的文件存储位置<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">rpm</span> <span class="token parameter variable">-qal</span> <span class="token operator">|</span><span class="token function">grep</span> jenkins <span class="token comment">#查看jenkins所有安装包的文件存储位置</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
-  <code>注意：源码安装的方式通过rpm命令是无法找出来的</code></li>
-<li>确定这个软件已经开启，则可以通过ps -aux |grep mysql,找出对一个的可执行文件所在的目录<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token punctuation">[</span>root@localhost yum.repos.d<span class="token punctuation">]</span><span class="token comment"># ps -aux |grep mysql</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
-  确定Nginx是以那个config文件启动的？<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">ps</span>  <span class="token parameter variable">-ef</span> <span class="token operator">|</span> <span class="token function">grep</span> nginx<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></li>
+<li>通过rpm查看<br>  查看软件是否安装。首先我们需要查看软件是否已经安装，或者说查看安装的软件包名称。如查找是否安装mysql</li>
 </ol>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">rpm</span> -qa<span class="token operator">|</span> <span class="token function">grep</span> mysql<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<ol start="2">
+<li>接着根据 rpm -ql 列出软件包安装的文件</li>
+</ol>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">rpm</span> <span class="token parameter variable">-ql</span> mysql-libs-5.1.71-1.e16.x86_64<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<ol start="3">
+<li>综合上述以上的问题，可以直接使用 rpm -qal |grep mysql 查看mysql所有安装包的文件存储位置</li>
+</ol>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">rpm</span> <span class="token parameter variable">-qal</span> <span class="token operator">|</span> <span class="token function">grep</span> mysql<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<ol start="4">
+<li>yum查找<br>  除了rpm 查询还可以通过yum search 查找对应可以安装的软件包</li>
+</ol>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">yum search mysql<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<ol start="5">
+<li>其他查找方法<br>  除了根据软件包来找文件位置之外，最常用的就是通过find查找某个关键字比如mysql所有包含mysql服务的文件路径</li>
+</ol>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">find</span> / <span class="token parameter variable">-name</span> mysql<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<ol start="6">
+<li>Which查找命令<br>  Which命令是通过 PATH环境变量查找可执行文件路径，用于查找指向这个命令所在的文件夹;</li>
+</ol>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">which</span> mysql<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p>  查找软件安装的目录<br>7. Whereis命令和find类似，不过不同的是whereis是通过本地架构好的数据库索引查找会比较快。<br>  如果没有更新到数据库里面的文件或命令则无法查找到信息</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">whereis</span> mysql<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<ol start="8">
+<li>软件是否安装；例如：jenkins是否安装</li>
+</ol>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">rpm</span> <span class="token parameter variable">-q</span> <span class="token operator">|</span> <span class="token function">grep</span> jenkins<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<ol start="9">
+<li>可以直接使用 rpm -qal |grep mysql 查看mysql所有安装包的文件存储位置</li>
+</ol>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">rpm</span> <span class="token parameter variable">-qal</span> <span class="token operator">|</span><span class="token function">grep</span> jenkins <span class="token comment">#查看jenkins所有安装包的文件存储位置</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p>  <code>注意：源码安装的方式通过rpm命令是无法找出来的</code><br>10. 确定这个软件已经开启，则可以通过ps -aux |grep mysql,找出对一个的可执行文件所在的目录</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token punctuation">[</span>root@localhost yum.repos.d<span class="token punctuation">]</span><span class="token comment"># ps -aux |grep mysql</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p>  确定Nginx是以那个config文件启动的？</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">ps</span>  <span class="token parameter variable">-ef</span> <span class="token operator">|</span> <span class="token function">grep</span> nginx<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+
 <h3 id="CentOS-7设置、查看、删除环境变量的方法"><a href="#CentOS-7设置、查看、删除环境变量的方法" class="headerlink" title="CentOS 7设置、查看、删除环境变量的方法"></a>CentOS 7设置、查看、删除环境变量的方法</h3><p>  centos查看环境变量与设置环境变量在使用过程中很常见，本文整理了一些常用的与环境变量相关的命令，感兴趣的朋友可以参考下希望对你有所帮助</p>
 <ol>
-<li>显示环境变量HOME(红色部分代表要输入的命令，#代表用户名) <pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token builtin class-name">echo</span> <span class="token comment">#HOME </span>
-/home/redbooks<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></li>
-<li>设置一个新的环境变量hello<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token builtin class-name">export</span> <span class="token assign-left variable">HELLO</span><span class="token operator">=</span><span class="token string">"Hello!"</span> 
+<li>显示环境变量HOME(红色部分代表要输入的命令，#代表用户名)</li>
+</ol>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token builtin class-name">echo</span> <span class="token comment">#HOME </span>
+/home/redbooks<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<ol start="2">
+<li>设置一个新的环境变量hello</li>
+</ol>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token builtin class-name">export</span> <span class="token assign-left variable">HELLO</span><span class="token operator">=</span><span class="token string">"Hello!"</span> 
 <span class="token builtin class-name">echo</span> <span class="token comment">#HELLO </span>
-Hello<span class="token operator">!</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></li>
-<li>使用env命令显示所有的环境变量 <pre class="line-numbers language-properties" data-language="properties"><code class="language-properties"><span class="token key attr-name">$env</span> 
+Hello<span class="token operator">!</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+<ol start="3">
+<li>使用env命令显示所有的环境变量</li>
+</ol>
+<pre class="line-numbers language-properties" data-language="properties"><code class="language-properties"><span class="token key attr-name">$env</span> 
 <span class="token key attr-name">HOSTNAME</span><span class="token punctuation">=</span><span class="token value attr-value">redbooks.safe.org </span>
 <span class="token key attr-name">PVM_RSH</span><span class="token punctuation">=</span><span class="token value attr-value">/usr/bin/rsh </span>
 <span class="token key attr-name">Shell</span><span class="token punctuation">=</span><span class="token value attr-value">/bin/bash </span>
 <span class="token key attr-name">TERM</span><span class="token punctuation">=</span><span class="token value attr-value">xterm </span>
 <span class="token key attr-name">HISTSIZE</span><span class="token punctuation">=</span><span class="token value attr-value">1000 </span>
-<span class="token key attr-name">...</span> <span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></li>
-<li>使用set命令显示所有本地定义的Shell变量 <pre class="line-numbers language-properties" data-language="properties"><code class="language-properties"><span class="token key attr-name">$set</span> 
+<span class="token key attr-name">...</span> <span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<ol start="4">
+<li>使用set命令显示所有本地定义的Shell变量</li>
+</ol>
+<pre class="line-numbers language-properties" data-language="properties"><code class="language-properties"><span class="token key attr-name">$set</span> 
 <span class="token key attr-name">BASH</span><span class="token punctuation">=</span><span class="token value attr-value">/bin/bash </span>
 <span class="token key attr-name">BASH_VERSINFO</span><span class="token punctuation">=</span><span class="token value attr-value">([0]="2"[1]="05b"[2]="0"[3]="1"[4]="release"[5]="i386-redhat-linux-gnu") </span>
 <span class="token key attr-name">BASH_VERSION</span><span class="token punctuation">=</span><span class="token value attr-value">'2.05b.0(1)-release' </span>
@@ -706,21 +741,26 @@ Hello<span class="token operator">!</span><span aria-hidden="true" class="line-n
 <span class="token key attr-name">COLUMNS</span><span class="token punctuation">=</span><span class="token value attr-value">80 </span>
 <span class="token key attr-name">DIRSTACK</span><span class="token punctuation">=</span><span class="token value attr-value">() </span>
 <span class="token key attr-name">DISPLAY</span><span class="token punctuation">=</span><span class="token value attr-value">:0.0 </span>
-<span class="token key attr-name">...</span> <span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></li>
-<li>使用unset命令来清除环境变量<br>  set可以设置某个环境变量的值。清除环境变量的值用unset命令。如果未指定值，则该变量值将被设为NULL。示例如下： <pre class="line-numbers language-properties" data-language="properties"><code class="language-properties"><span class="token key attr-name">$export</span> <span class="token value attr-value">TEST="Test..." #增加一个环境变量TEST </span>
+<span class="token key attr-name">...</span> <span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<ol start="5">
+<li>使用unset命令来清除环境变量<br>  set可以设置某个环境变量的值。清除环境变量的值用unset命令。如果未指定值，则该变量值将被设为NULL。示例如下：</li>
+</ol>
+<pre class="line-numbers language-properties" data-language="properties"><code class="language-properties"><span class="token key attr-name">$export</span> <span class="token value attr-value">TEST="Test..." #增加一个环境变量TEST </span>
 <span class="token key attr-name">$env|grep</span> <span class="token value attr-value">TEST #此命令有输入，证明环境变量TEST已经存在了 </span>
 <span class="token key attr-name">TEST</span><span class="token punctuation">=</span><span class="token value attr-value">Test... </span>
 <span class="token key attr-name">$unset</span> <span class="token value attr-value">#TEST #删除环境变量TEST </span>
-<span class="token key attr-name">$env|grep</span> <span class="token value attr-value">TEST #此命令没有输出，证明环境变量TEST已经存在了 </span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre></li>
-<li>使用readonly命令设置只读变量<br>  如果使用了readonly命令的话，变量就不可以被修改或清除了。示例如下：<pre class="line-numbers language-properties" data-language="properties"><code class="language-properties"><span class="token key attr-name">$export</span> <span class="token value attr-value">TEST="Test..." #增加一个环境变量TEST </span>
+<span class="token key attr-name">$env|grep</span> <span class="token value attr-value">TEST #此命令没有输出，证明环境变量TEST已经存在了 </span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<ol start="6">
+<li>使用readonly命令设置只读变量<br>  如果使用了readonly命令的话，变量就不可以被修改或清除了。示例如下：</li>
+</ol>
+<pre class="line-numbers language-properties" data-language="properties"><code class="language-properties"><span class="token key attr-name">$export</span> <span class="token value attr-value">TEST="Test..." #增加一个环境变量TEST </span>
 <span class="token key attr-name">$readonly</span> <span class="token value attr-value">TEST #将环境变量TEST设为只读 </span>
 <span class="token key attr-name">$unset</span> <span class="token value attr-value">TEST #会发现此变量不能被删除 </span>
 <span class="token key attr-name">-bash</span><span class="token punctuation">:</span> <span class="token value attr-value">unset: TEST: cannot unset: readonly variable </span>
 <span class="token key attr-name">$TEST</span><span class="token punctuation">=</span><span class="token value attr-value">"New" #会发现此也变量不能被修改 </span>
 <span class="token key attr-name">-bash</span><span class="token punctuation">:</span> <span class="token value attr-value">TEST: readonly variable </span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
-  环境变量的设置位于/etc/profile文件<br>  如果需要增加新的环境变量可以添加下属行 <pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token builtin class-name">export</span> <span class="token assign-left variable">path</span><span class="token operator">=</span><span class="token variable">$path</span>:/path1:/path2:/pahtN <span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></li>
-</ol>
-<link rel="stylesheet" href="/css/spoiler.css" type="text/css"><script src="/js/spoiler.js" type="text/javascript" async></script>
+<p>  环境变量的设置位于/etc/profile文件<br>  如果需要增加新的环境变量可以添加下属行 </p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token builtin class-name">export</span> <span class="token assign-left variable">path</span><span class="token operator">=</span><span class="token variable">$path</span>:/path1:/path2:/pahtN <span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
     </div>
 
     
@@ -831,13 +871,13 @@ Hello<span class="token operator">!</span><span aria-hidden="true" class="line-n
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="站点总字数">435k</span>
+    <span title="站点总字数">415k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="站点阅读时长">6:35</span>
+    <span title="站点阅读时长">6:18</span>
   </span>
 </div>
 <div class="busuanzi-count">

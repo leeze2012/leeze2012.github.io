@@ -4,7 +4,7 @@
   <!-- hexo-inject:begin --><!-- hexo-inject:end --><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width">
 <meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 5.4.2">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
 
   <link rel="apple-touch-icon" sizes="180x180" href="https://static.xiaosige.com/img/favicon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="https://static.xiaosige.com/img/favicon.png">
@@ -649,14 +649,14 @@ canvas#canvas {
         <i class="far fa-file-word"></i>
       </span>
       <span class="post-meta-item-text">本文字数：</span>
-      <span>5k</span>
+      <span>4.7k</span>
     </span>
     <span class="post-meta-item" title="阅读时长">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">阅读时长 &asymp;</span>
-      <span>5 分钟</span>
+      <span>4 分钟</span>
     </span>
 </div>
 
@@ -671,22 +671,26 @@ canvas#canvas {
 
 <h3 id="jmx无密码方式"><a href="#jmx无密码方式" class="headerlink" title="jmx无密码方式"></a>jmx无密码方式</h3><h4 id="监控普通的java进程"><a href="#监控普通的java进程" class="headerlink" title="监控普通的java进程"></a>监控普通的java进程</h4><ol>
 <li>设置hostname<br>  在<code>/etc/hosts</code>中添加<code>hostname</code>解析，解析地址可以不是外网<code>ip</code>（可通过hostname命令查看hostname是多少）</li>
-<li>启动时添加参数<pre class="line-numbers language-java" data-language="java"><code class="language-java">java <span class="token operator">-</span><span class="token class-name">Djava</span><span class="token punctuation">.</span>rmi<span class="token punctuation">.</span>server<span class="token punctuation">.</span>hostname<span class="token operator">=</span>xxx<span class="token punctuation">.</span>xxx<span class="token punctuation">.</span>xxx 
+<li>启动时添加参数</li>
+</ol>
+<pre class="line-numbers language-java" data-language="java"><code class="language-java">java <span class="token operator">-</span><span class="token class-name">Djava</span><span class="token punctuation">.</span>rmi<span class="token punctuation">.</span>server<span class="token punctuation">.</span>hostname<span class="token operator">=</span>xxx<span class="token punctuation">.</span>xxx<span class="token punctuation">.</span>xxx 
         <span class="token operator">-</span><span class="token class-name">Dcom</span><span class="token punctuation">.</span>sun<span class="token punctuation">.</span>management<span class="token punctuation">.</span>jmxremote<span class="token punctuation">.</span>port<span class="token operator">=</span><span class="token number">22334</span> 
         <span class="token operator">-</span><span class="token class-name">Dcom</span><span class="token punctuation">.</span>sun<span class="token punctuation">.</span>management<span class="token punctuation">.</span>jmxremote<span class="token punctuation">.</span>authenticate<span class="token operator">=</span><span class="token boolean">false</span> 
         <span class="token operator">-</span><span class="token class-name">Dcom</span><span class="token punctuation">.</span>sun<span class="token punctuation">.</span>management<span class="token punctuation">.</span>jmxremote<span class="token punctuation">.</span>ssl<span class="token operator">=</span><span class="token boolean">false</span> <span class="token class-name">Hello</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
-  其中<code>xxx.xxx.xxx</code>为本机外网ip,<code>22334</code>为提供<code>jmx</code>访问的端口，可自己指定<br>  如果没有配置<code>hostname</code>解析可能会出现如下异常：<br><code>Error: Exception thrown by the agent : java.net.MalformedURLException: Local host name unknown: java.net.UnknownHostException:</code><pre class="line-numbers language-java" data-language="java"><code class="language-java">nohup java <span class="token operator">-</span><span class="token class-name">Xms64m</span> <span class="token operator">-</span><span class="token class-name">Xmx128m</span> 
+<p>  其中<code>xxx.xxx.xxx</code>为本机外网ip,<code>22334</code>为提供<code>jmx</code>访问的端口，可自己指定<br>  如果没有配置<code>hostname</code>解析可能会出现如下异常：<br><code>Error: Exception thrown by the agent : java.net.MalformedURLException: Local host name unknown: java.net.UnknownHostException:</code></p>
+<pre class="line-numbers language-java" data-language="java"><code class="language-java">nohup java <span class="token operator">-</span><span class="token class-name">Xms64m</span> <span class="token operator">-</span><span class="token class-name">Xmx128m</span> 
         <span class="token operator">-</span><span class="token class-name">Djava</span><span class="token punctuation">.</span>rmi<span class="token punctuation">.</span>server<span class="token punctuation">.</span>hostname<span class="token operator">=</span><span class="token number">10.211</span><span class="token number">.55</span><span class="token number">.81</span> 
         <span class="token operator">-</span><span class="token class-name">Dcom</span><span class="token punctuation">.</span>sun<span class="token punctuation">.</span>management<span class="token punctuation">.</span>jmxremote 
         <span class="token operator">-</span><span class="token class-name">Dcom</span><span class="token punctuation">.</span>sun<span class="token punctuation">.</span>management<span class="token punctuation">.</span>jmxremote<span class="token punctuation">.</span>port<span class="token operator">=</span><span class="token number">22334</span> 
         <span class="token operator">-</span><span class="token class-name">Dcom</span><span class="token punctuation">.</span>sun<span class="token punctuation">.</span>management<span class="token punctuation">.</span>jmxremote<span class="token punctuation">.</span>rmi<span class="token punctuation">.</span>port<span class="token operator">=</span><span class="token number">22335</span> 
         <span class="token operator">-</span><span class="token class-name">Dcom</span><span class="token punctuation">.</span>sun<span class="token punctuation">.</span>management<span class="token punctuation">.</span>jmxremote<span class="token punctuation">.</span>authenticate<span class="token operator">=</span><span class="token boolean">false</span> 
         <span class="token operator">-</span><span class="token class-name">Dcom</span><span class="token punctuation">.</span>sun<span class="token punctuation">.</span>management<span class="token punctuation">.</span>jmxremote<span class="token punctuation">.</span>ssl<span class="token operator">=</span><span class="token boolean">false</span> 
-        <span class="token operator">-</span><span class="token class-name">Dserver</span><span class="token punctuation">.</span>port<span class="token operator">=</span><span class="token number">9091</span> <span class="token operator">-</span>jar mybatisplus<span class="token punctuation">.</span>jar  <span class="token number">1</span><span class="token operator">&gt;</span><span class="token operator">/</span>dev<span class="token operator">/</span><span class="token keyword">null</span> <span class="token number">2</span><span class="token operator">&gt;</span><span class="token operator">&amp;</span><span class="token number">1</span> <span class="token operator">&amp;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></li>
-<li>在防火墙中开放端口<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">lsof</span> <span class="token parameter variable">-i</span> <span class="token operator">|</span> <span class="token function">grep</span> <span class="token function">java</span> <span class="token operator">|</span> <span class="token function">grep</span> “启动的java进程pid”<span class="token punctuation">(</span>可通过jps查看<span class="token punctuation">)</span> <span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
-  将查看上一步查看到的<code>tcp</code>监听端口全部在防火墙中进行开放，注意关闭该<code>java</code>进程后重新启动需要重新配置开发的端口，因为监听的端口会发生变化</li>
-<li>打开<code>visualVm</code>或<code>jconsole</code><br>  输入<code>ip</code>（<code>2</code>中配置的<code>xxx.xxx.xxx</code>）和端口（<code>22334</code>）进行连接即可查看监控，无需输入用户名和密码</li>
+        <span class="token operator">-</span><span class="token class-name">Dserver</span><span class="token punctuation">.</span>port<span class="token operator">=</span><span class="token number">9091</span> <span class="token operator">-</span>jar mybatisplus<span class="token punctuation">.</span>jar  <span class="token number">1</span><span class="token operator">&gt;</span><span class="token operator">/</span>dev<span class="token operator">/</span><span class="token keyword">null</span> <span class="token number">2</span><span class="token operator">&gt;</span><span class="token operator">&amp;</span><span class="token number">1</span> <span class="token operator">&amp;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<ol start="3">
+<li>在防火墙中开放端口</li>
 </ol>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">lsof</span> <span class="token parameter variable">-i</span> <span class="token operator">|</span> <span class="token function">grep</span> <span class="token function">java</span> <span class="token operator">|</span> <span class="token function">grep</span> “启动的java进程pid”<span class="token punctuation">(</span>可通过jps查看<span class="token punctuation">)</span> <span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p>  将查看上一步查看到的<code>tcp</code>监听端口全部在防火墙中进行开放，注意关闭该<code>java</code>进程后重新启动需要重新配置开发的端口，因为监听的端口会发生变化<br>4. 打开<code>visualVm</code>或<code>jconsole</code><br>  输入<code>ip</code>（<code>2</code>中配置的<code>xxx.xxx.xxx</code>）和端口（<code>22334</code>）进行连接即可查看监控，无需输入用户名和密码</p>
 <h4 id="监控普通的tomcat"><a href="#监控普通的tomcat" class="headerlink" title="监控普通的tomcat"></a>监控普通的tomcat</h4><ol>
 <li>下载<code>catalina-jmx-remote.jar</code>，放在<code>tomcat/lib</code>目录下面<br>  请根据自己的tomcat版本选择对应的包:<br>  地址示例： <a target="_blank" rel="noopener" href="http://mirror.bit.edu.cn/apache/tomcat/tomcat-8/v8.5.35/bin/extras/"><code>http://mirror.bit.edu.cn/apache/tomcat/tomcat-8/v8.5.35/bin/extras/</code></a><br>  地址示例： <a target="_blank" rel="noopener" href="http://archive.apache.org/dist/tomcat/tomcat-8/v8.5.35/bin/extras/"><code>http://archive.apache.org/dist/tomcat/tomcat-8/v8.5.35/bin/extras/</code></a><br>  下载地址： <a target="_blank" rel="noopener" href="http://mvnrepository.com/artifact/org.apache.tomcat/tomcat-catalina-jmx-remote"><code>http://mvnrepository.com/artifact/org.apache.tomcat/tomcat-catalina-jmx-remote</code></a> </li>
 <li>配置<code>conf/server.xml</code><br>  在<code>server.xml</code>中添加如下监听配置:<pre class="line-numbers language-markup" data-language="markup"><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>Listener</span> <span class="token attr-name">className</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>org.apache.catalina.mbeans.JmxRemoteLifecycleListener<span class="token punctuation">"</span></span>  
@@ -715,7 +719,9 @@ username password
 
 <span class="token function">chmod</span> <span class="token number">600</span> jmxremote.access
 <span class="token function">chmod</span> <span class="token number">600</span> jmxremote.password<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></li>
-<li>修改之前的启动配置<pre class="line-numbers language-properties" data-language="properties"><code class="language-properties"><span class="token comment">#CATALINA_OPTS</span>
+<li>修改之前的启动配置</li>
+</ol>
+<pre class="line-numbers language-properties" data-language="properties"><code class="language-properties"><span class="token comment">#CATALINA_OPTS</span>
 <span class="token key attr-name">CATALINA_OPTS</span><span class="token punctuation">=</span><span class="token value attr-value">"$CATALINA_OPTS -Djava.awt.headless=true"</span>
 <span class="token key attr-name">CATALINA_OPTS</span><span class="token punctuation">=</span><span class="token value attr-value">"$CATALINA_OPTS -Dcom.sun.management.jmxremote"</span>
 <span class="token key attr-name">CATALINA_OPTS</span><span class="token punctuation">=</span><span class="token value attr-value">"$CATALINA_OPTS -Dcom.sun.management.jmxremote.port=22334"</span>
@@ -726,29 +732,37 @@ username password
 <span class="token key attr-name">CATALINA_OPTS</span><span class="token punctuation">=</span><span class="token value attr-value">"$CATALINA_OPTS -Dcom.sun.management.jmxremote.access.file=../conf/jmxremote.access"</span>
 <span class="token key attr-name">CATALINA_OPTS</span><span class="token punctuation">=</span><span class="token value attr-value">"$CATALINA_OPTS -Djava.rmi.server.hostname=10.211.55.81"</span>
 <span class="token key attr-name">export</span> <span class="token value attr-value">CATALINA_OPTS</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
-  <code>或</code><pre class="line-numbers language-properties" data-language="properties"><code class="language-properties"><span class="token key attr-name">JAVA_OPTS</span><span class="token punctuation">=</span><span class="token value attr-value">"$JAVA_OPTS -Dcom.sun.management.jmxremote"</span>
+<p>  <code>或</code></p>
+<pre class="line-numbers language-properties" data-language="properties"><code class="language-properties"><span class="token key attr-name">JAVA_OPTS</span><span class="token punctuation">=</span><span class="token value attr-value">"$JAVA_OPTS -Dcom.sun.management.jmxremote"</span>
 <span class="token key attr-name">JAVA_OPTS</span><span class="token punctuation">=</span><span class="token value attr-value">"$JAVA_OPTS -Dcom.sun.management.jmxremote.port=8998"</span>
 <span class="token key attr-name">JAVA_OPTS</span><span class="token punctuation">=</span><span class="token value attr-value">"$JAVA_OPTS -Dcom.sun.management.jmxremote.rmi.port=8998"</span>
 <span class="token key attr-name">JAVA_OPTS</span><span class="token punctuation">=</span><span class="token value attr-value">"$JAVA_OPTS -Dcom.sun.management.jmxremote.ssl=false"</span>
 <span class="token key attr-name">JAVA_OPTS</span><span class="token punctuation">=</span><span class="token value attr-value">"$JAVA_OPTS -Dcom.sun.management.jmxremote.authenticate=ture"</span>
 <span class="token key attr-name">JAVA_OPTS</span><span class="token punctuation">=</span><span class="token value attr-value">"$JAVA_OPTS -Dcom.sun.management.jmxremote.password.file=../conf/jmxremote.password"</span>
 <span class="token key attr-name">JAVA_OPTS</span><span class="token punctuation">=</span><span class="token value attr-value">"$JAVA_OPTS -Dcom.sun.management.jmxremote.access.file=../conf/jmxremote.access"</span>
-<span class="token key attr-name">JAVA_OPTS</span><span class="token punctuation">=</span><span class="token value attr-value">"$JAVA_OPTS -Djava.rmi.server.hostname=10.211.55.81"</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></li>
+<span class="token key attr-name">JAVA_OPTS</span><span class="token punctuation">=</span><span class="token value attr-value">"$JAVA_OPTS -Djava.rmi.server.hostname=10.211.55.81"</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<ol start="3">
 <li>启动<br>  打开<code>visualVm</code>或<code>jconsole</code>输入<code>ip+端口</code>，然后输入之前设置的账号<code>controlRole</code> 和密码 <code>123456</code>即可连上</li>
 </ol>
 <h2 id="jstatd方式"><a href="#jstatd方式" class="headerlink" title="jstatd方式"></a>jstatd方式</h2><p>  jstatd方式能使用visualVM的visualVM GC插件，但无法监控到CPU信息</p>
 <ol>
 <li>开启权限<br>  在<code>/usr/java/jdk1.8.0_321-amd64/jre/lib/security/java.policy</code>中添加<br><code>permission java.security.AllPermission;</code></li>
-<li>启动<pre class="line-numbers language-java" data-language="java"><code class="language-java">rmiregistry <span class="token number">2020</span><span class="token operator">&amp;</span>jstatd <span class="token operator">-</span><span class="token class-name">J</span><span class="token operator">-</span><span class="token class-name">Djava</span><span class="token punctuation">.</span>security<span class="token punctuation">.</span>policy<span class="token operator">=</span>all<span class="token punctuation">.</span>policy <span class="token operator">-</span><span class="token class-name">J</span><span class="token operator">-</span><span class="token class-name">Djava</span><span class="token punctuation">.</span>rmi<span class="token punctuation">.</span>server<span class="token punctuation">.</span>logCalls<span class="token operator">=</span><span class="token boolean">true</span> 
-        <span class="token operator">-</span><span class="token class-name">J</span><span class="token operator">-</span><span class="token class-name">Djava</span><span class="token punctuation">.</span>rmi<span class="token punctuation">.</span>server<span class="token punctuation">.</span>hostname<span class="token operator">=</span>服务器外网ip <span class="token operator">-</span>p <span class="token number">1099</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></li>
+<li>启动</li>
+</ol>
+<pre class="line-numbers language-java" data-language="java"><code class="language-java">rmiregistry <span class="token number">2020</span><span class="token operator">&amp;</span>jstatd <span class="token operator">-</span><span class="token class-name">J</span><span class="token operator">-</span><span class="token class-name">Djava</span><span class="token punctuation">.</span>security<span class="token punctuation">.</span>policy<span class="token operator">=</span>all<span class="token punctuation">.</span>policy <span class="token operator">-</span><span class="token class-name">J</span><span class="token operator">-</span><span class="token class-name">Djava</span><span class="token punctuation">.</span>rmi<span class="token punctuation">.</span>server<span class="token punctuation">.</span>logCalls<span class="token operator">=</span><span class="token boolean">true</span> 
+        <span class="token operator">-</span><span class="token class-name">J</span><span class="token operator">-</span><span class="token class-name">Djava</span><span class="token punctuation">.</span>rmi<span class="token punctuation">.</span>server<span class="token punctuation">.</span>hostname<span class="token operator">=</span>服务器外网ip <span class="token operator">-</span>p <span class="token number">1099</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<ol start="3">
 <li>开放端口<br>  通过<code>netstat -ntlp|grep jstatd</code>查看监听的端口（注意有两个监听端口），在防火墙中进行开放该端口<br>如果出现：<code>java.rmi.NotBoundException: JStatRemoteHost</code><br>一般等一段时间就恢复正常了</li>
 <li>打开<code>visualVm</code>添加远程主机会自动加载远程<code>java</code>进程</li>
 </ol>
 <h2 id="PS"><a href="#PS" class="headerlink" title="PS"></a>PS</h2><ol>
-<li>setenv.sh<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">vi</span> setenv.sh
+<li>setenv.sh</li>
+</ol>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">vi</span> setenv.sh
 <span class="token function">chmod</span> +x setenv.sh
 <span class="token function">chmod</span> <span class="token number">600</span> jmxremote.password
-<span class="token function">chmod</span> <span class="token number">600</span> jxmremote.access<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre></li>
+<span class="token function">chmod</span> <span class="token number">600</span> jxmremote.access<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
+<ol start="2">
 <li><code>java.rmi.server.ExportException: internal error: ObjID already in use</code><br>  把文件<code>server.xml</code>中的下面<code>删除</code>即可。<pre class="line-numbers language-markup" data-language="markup"><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>Listener</span> <span class="token attr-name">className</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>org.apache.catalina.mbeans.JmxRemoteLifecycleListener<span class="token punctuation">"</span></span>  
  <span class="token attr-name">rmiRegistryPortPlatform</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>8998<span class="token punctuation">"</span></span> <span class="token attr-name">rmiServerPortPlatform</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>8999<span class="token punctuation">"</span></span><span class="token punctuation">/&gt;</span></span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></li>
 <li>Mac 下 java 的路径：<br><code>/usr/libexec/java_home -V</code></li>
@@ -758,7 +772,7 @@ username password
 <blockquote>
 <p>参考<br><a target="_blank" rel="noopener" href="https://www.cnblogs.com/zhengshiqiang47/p/7634522.html">visualVM使用jstatd和jmx连接远程jvm及遇到的问题解决</a><br><a target="_blank" rel="noopener" href="https://www.iteye.com/blog/ganxueyun-2511891"> visualvm远程连接配置 </a><br><a target="_blank" rel="noopener" href="https://visualvm.github.io/index.html">visualvm 下载</a><br><a target="_blank" rel="noopener" href="https://visualvm.github.io/pluginscenters.html">visualvm 插件</a></p>
 </blockquote>
-<link rel="stylesheet" href="/css/spoiler.css" type="text/css"><script src="/js/spoiler.js" type="text/javascript" async></script>
+
     </div>
 
     
@@ -869,13 +883,13 @@ username password
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="站点总字数">435k</span>
+    <span title="站点总字数">415k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="站点阅读时长">6:35</span>
+    <span title="站点阅读时长">6:18</span>
   </span>
 </div>
 <div class="busuanzi-count">

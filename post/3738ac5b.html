@@ -4,7 +4,7 @@
   <!-- hexo-inject:begin --><!-- hexo-inject:end --><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width">
 <meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 5.4.2">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
 
   <link rel="apple-touch-icon" sizes="180x180" href="https://static.xiaosige.com/img/favicon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="https://static.xiaosige.com/img/favicon.png">
@@ -655,7 +655,7 @@ canvas#canvas {
         <i class="far fa-file-word"></i>
       </span>
       <span class="post-meta-item-text">本文字数：</span>
-      <span>835</span>
+      <span>775</span>
     </span>
     <span class="post-meta-item" title="阅读时长">
       <span class="post-meta-item-icon">
@@ -676,25 +676,35 @@ canvas#canvas {
 <span id="more"></span>
 
 <h3 id="修改"><a href="#修改" class="headerlink" title="修改"></a>修改</h3><h4 id="拥有原来的myql的root的密码"><a href="#拥有原来的myql的root的密码" class="headerlink" title="拥有原来的myql的root的密码"></a>拥有原来的myql的root的密码</h4><ol>
-<li>方法一：<br>  在mysql系统外，使用mysqladmin<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">mysqladmin <span class="token parameter variable">-u</span> root <span class="token parameter variable">-p</span> password <span class="token string">"test123"</span>
-Enter password: 【输入原来的密码】<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></li>
-<li>方法二：<br>  通过登录mysql系统<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">mysql <span class="token parameter variable">-uroot</span> <span class="token parameter variable">-p</span>
+<li>方法一：<br>  在mysql系统外，使用mysqladmin</li>
+</ol>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">mysqladmin <span class="token parameter variable">-u</span> root <span class="token parameter variable">-p</span> password <span class="token string">"test123"</span>
+Enter password: 【输入原来的密码】<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<ol start="2">
+<li>方法二：<br>  通过登录mysql系统</li>
+</ol>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">mysql <span class="token parameter variable">-uroot</span> <span class="token parameter variable">-p</span>
 Enter password: 【输入原来的密码】
 mysql<span class="token operator">&gt;</span>use mysql<span class="token punctuation">;</span>
 mysql<span class="token operator">&gt;</span> update user <span class="token builtin class-name">set</span> <span class="token assign-left variable">password</span><span class="token operator">=</span>passworD<span class="token punctuation">(</span><span class="token string">"test"</span><span class="token punctuation">)</span> where <span class="token assign-left variable">user</span><span class="token operator">=</span><span class="token string">'root'</span><span class="token punctuation">;</span>
 mysql<span class="token operator">&gt;</span> <span class="token builtin class-name">exit</span><span class="token punctuation">;</span> <span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
-<code>注意</code>：如果Mysql的版本是5.7及以上的话update语句更换如下：<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">mysql<span class="token operator">&gt;</span> update user <span class="token builtin class-name">set</span> <span class="token assign-left variable">authentication_string</span><span class="token operator">=</span>passworD<span class="token punctuation">(</span><span class="token string">"test"</span><span class="token punctuation">)</span> where <span class="token assign-left variable">user</span><span class="token operator">=</span><span class="token string">'root'</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></li>
-</ol>
+<p><code>注意</code>：如果Mysql的版本是5.7及以上的话update语句更换如下：</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">mysql<span class="token operator">&gt;</span> update user <span class="token builtin class-name">set</span> <span class="token assign-left variable">authentication_string</span><span class="token operator">=</span>passworD<span class="token punctuation">(</span><span class="token string">"test"</span><span class="token punctuation">)</span> where <span class="token assign-left variable">user</span><span class="token operator">=</span><span class="token string">'root'</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+
 <h4 id="忘记原来的myql的root的密码"><a href="#忘记原来的myql的root的密码" class="headerlink" title="忘记原来的myql的root的密码"></a>忘记原来的myql的root的密码</h4><ol>
-<li>方法三：<br>  首先拿到操作系统的root权限，然后kill掉Mysql服务或者手动stop掉，这里我推荐使用手动stop；<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">service</span> mysql stop<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
-  然后执行<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">mysqld_safe --skip-grant-tables <span class="token operator">&amp;</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
-  &amp;，表示在后台运行，不再后台运行的话，就再打开一个终端吧。<br>  接着登陆MySQL修改密码<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">mysql
+<li>方法三：<br>  首先拿到操作系统的root权限，然后kill掉Mysql服务或者手动stop掉，这里我推荐使用手动stop；</li>
+</ol>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">service</span> mysql stop<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p>  然后执行</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">mysqld_safe --skip-grant-tables <span class="token operator">&amp;</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p>  &amp;，表示在后台运行，不再后台运行的话，就再打开一个终端吧。<br>  接着登陆MySQL修改密码</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">mysql
 mysql<span class="token operator">&gt;</span> use mysql<span class="token punctuation">;</span>
 mysql<span class="token operator">&gt;</span> UPDATE user SET <span class="token assign-left variable">password</span><span class="token operator">=</span>password<span class="token punctuation">(</span><span class="token string">"test123"</span><span class="token punctuation">)</span> WHERE <span class="token assign-left variable">user</span><span class="token operator">=</span><span class="token string">'root'</span><span class="token punctuation">;</span>   
 mysql<span class="token operator">&gt;</span> <span class="token builtin class-name">exit</span><span class="token punctuation">;</span> <span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
-<code>注意</code>：如果Mysql的版本是5.7及以上的话update语句如下<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">mysql<span class="token operator">&gt;</span> update user <span class="token builtin class-name">set</span> <span class="token assign-left variable">authentication_string</span><span class="token operator">=</span>passworD<span class="token punctuation">(</span><span class="token string">"test"</span><span class="token punctuation">)</span> where <span class="token assign-left variable">user</span><span class="token operator">=</span><span class="token string">'root'</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre></li>
-</ol>
-<link rel="stylesheet" href="/css/spoiler.css" type="text/css"><script src="/js/spoiler.js" type="text/javascript" async></script>
+<p><code>注意</code>：如果Mysql的版本是5.7及以上的话update语句如下</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">mysql<span class="token operator">&gt;</span> update user <span class="token builtin class-name">set</span> <span class="token assign-left variable">authentication_string</span><span class="token operator">=</span>passworD<span class="token punctuation">(</span><span class="token string">"test"</span><span class="token punctuation">)</span> where <span class="token assign-left variable">user</span><span class="token operator">=</span><span class="token string">'root'</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+
     </div>
 
     
@@ -805,13 +815,13 @@ mysql<span class="token operator">&gt;</span> <span class="token builtin class-n
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="站点总字数">435k</span>
+    <span title="站点总字数">415k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="站点阅读时长">6:35</span>
+    <span title="站点阅读时长">6:18</span>
   </span>
 </div>
 <div class="busuanzi-count">

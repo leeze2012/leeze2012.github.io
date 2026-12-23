@@ -4,7 +4,7 @@
   <!-- hexo-inject:begin --><!-- hexo-inject:end --><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width">
 <meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 5.4.2">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
 
   <link rel="apple-touch-icon" sizes="180x180" href="https://static.xiaosige.com/img/favicon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="https://static.xiaosige.com/img/favicon.png">
@@ -27,13 +27,13 @@
 <meta property="og:url" content="https://www.xiaosige.com/post/65899326.html">
 <meta property="og:site_name" content="小四儿">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://www.xiaosige.com/post/65899326/elk001.png">
+<meta property="og:image" content="https://www.xiaosige.com/post/65899326/elk001.webp">
 <meta property="article:published_time" content="2022-10-13T11:06:38.000Z">
-<meta property="article:modified_time" content="2022-10-13T21:47:22.561Z">
+<meta property="article:modified_time" content="2026-12-23T14:05:53.502Z">
 <meta property="article:author" content="leeze">
 <meta property="article:tag" content="ElasticSearch">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://www.xiaosige.com/post/65899326/elk001.png">
+<meta name="twitter:image" content="https://www.xiaosige.com/post/65899326/elk001.webp">
 
 
 <link rel="canonical" href="https://www.xiaosige.com/post/65899326.html">
@@ -626,7 +626,7 @@ canvas#canvas {
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2022-10-14 05:47:22" itemprop="dateModified" datetime="2022-10-14T05:47:22+08:00">2022-10-14</time>
+      <time title="修改时间：2026-12-23 22:05:53" itemprop="dateModified" datetime="2026-12-23T22:05:53+08:00">2026-12-23</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -672,7 +672,7 @@ canvas#canvas {
     
     
     
-    <div class="post-body" itemprop="articleBody"><img data-src="/post/65899326/elk001.png" style="box-shadow:none!important;">
+    <div class="post-body" itemprop="articleBody"><img data-src="/post/65899326/elk001.webp" style="box-shadow:none!important;">
 
 <span id="more"></span>
 
@@ -804,17 +804,27 @@ bin/elasticsearch-setup-passwords auto
 bin/elasticsearch-setup-passwords interactive <span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <p>  提示是否重置，输入<code>y</code>，控制台会打印新密码，<code>请记住这个密码，稍后要用到</code><br>  因为需要设置 elastic，apm_system，kibana，kibana_system，logstash_system，beats_system，remote_monitoring_user 这些用户的密码，故这个过程比较漫长，耐心设置；</p>
 <h5 id="修改elasticsearch密码"><a href="#修改elasticsearch密码" class="headerlink" title="修改elasticsearch密码"></a>修改elasticsearch密码</h5><ol>
-<li>知道原密码<br>  下面的示例为将<code>elastic</code>的密码设置为<code>"123456"</code>。<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># password 后为新密码, 控制台提示输入老密码</span>
+<li>知道原密码<br>  下面的示例为将<code>elastic</code>的密码设置为<code>"123456"</code>。</li>
+</ol>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># password 后为新密码, 控制台提示输入老密码</span>
 <span class="token function">curl</span> <span class="token parameter variable">-H</span> <span class="token string">"Content-Type:application/json"</span> <span class="token parameter variable">-XPOST</span> <span class="token parameter variable">-u</span> elastic <span class="token string">'http://127.0.0.1:9200/_xpack/security/user/elastic/_password'</span> <span class="token parameter variable">-d</span> <span class="token string">'{ "password" : "123456" }'</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
-  或<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># 不提示直接改</span>
-<span class="token function">curl</span> <span class="token parameter variable">-XPOST</span> <span class="token parameter variable">--u</span> elastic:现密码 <span class="token string">"http://localhost:9200/_security/user/elastic/_password"</span> <span class="token parameter variable">-H</span> <span class="token string">'Content-Type: application/json'</span> <span class="token parameter variable">-d</span> <span class="token string">'{"password":"newpassword"}'</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></li>
-<li>忘记原密码<br>  修改配置文件<code>config/elasticsearch.yml</code>，注释掉支持<code>x-pack</code>的<code>xpack.security.enabled: true</code>配置，保存退出；<br>  重启Elasticsearch<br>  使用<code>curl</code>查看当前Elasticsearch的索引：<pre class="line-numbers language-none"><code class="language-none">curl -XGET "127.0.0.1:9200/_cat/indices" -H 'Content-Type: application/json'<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
-  控制台打印，多了一个<code>.security-7</code>的索引，<code>删除``.security-7</code>的索引.<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">curl</span> <span class="token parameter variable">-XDELETE</span> <span class="token number">127.0</span>.0.1:9200/.security-7<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
-  有如下打印，表示已成功删除：<pre class="line-numbers language-json" data-language="json"><code class="language-json"><span class="token punctuation">{</span><span class="token property">"acknowledged"</span><span class="token operator">:</span><span class="token boolean">true</span><span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
-  现在，重新设置elasticsearch密码。</li>
-<li>用elasticsearch-users操作<br>  找回集群密码, 在 <code>Elasticsearch</code> 的安装目录下，有一个 utility 叫做 <code>elasticsearch-users</code>,我们可以使用这个工具找回我们的用户密码<br>  首先，我们来创建另外一个超级用户 <code>newadmin</code>：<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">bin/elasticsearch-users <span class="token function">useradd</span> newadmin <span class="token parameter variable">-p</span> password <span class="token parameter variable">-r</span> superuser<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
-  我们接下来使用这个刚刚创建的超级用户来针对原有的 <code>elastic</code> 用户进行<code>重置密码</code>：<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">curl</span> <span class="token parameter variable">-s</span> <span class="token parameter variable">--user</span> newadmin:password <span class="token parameter variable">-XPUT</span> <span class="token string">"http://localhost:9200/_xpack/security/user/elastic/_password?pretty"</span> <span class="token parameter variable">-H</span> <span class="token string">'Content-Type: application/json'</span> <span class="token parameter variable">-d</span> <span class="token string">'{"password":"password1"}'</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
-  在上面，我们重置用户 <code>elastic</code> 的密码为 <code>password1</code>。我们可以通过如下的命令来检查我们是否可以通过这个重置的密码来对集群进行访问：<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">curl</span> <span class="token parameter variable">--user</span> elastic:password1 <span class="token parameter variable">-X</span> GET <span class="token string">"http://localhost:9200?pretty"</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p>  或</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># 不提示直接改</span>
+<span class="token function">curl</span> <span class="token parameter variable">-XPOST</span> <span class="token parameter variable">--u</span> elastic:现密码 <span class="token string">"http://localhost:9200/_security/user/elastic/_password"</span> <span class="token parameter variable">-H</span> <span class="token string">'Content-Type: application/json'</span> <span class="token parameter variable">-d</span> <span class="token string">'{"password":"newpassword"}'</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<ol start="2">
+<li>忘记原密码<br>  修改配置文件<code>config/elasticsearch.yml</code>，注释掉支持<code>x-pack</code>的<code>xpack.security.enabled: true</code>配置，保存退出；<br>  重启Elasticsearch<br>  使用<code>curl</code>查看当前Elasticsearch的索引：</li>
+</ol>
+<pre class="line-numbers language-none"><code class="language-none">curl -XGET "127.0.0.1:9200/_cat/indices" -H 'Content-Type: application/json'<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p>  控制台打印，多了一个<code>.security-7</code>的索引，<code>删除``.security-7</code>的索引.</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">curl</span> <span class="token parameter variable">-XDELETE</span> <span class="token number">127.0</span>.0.1:9200/.security-7<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p>  有如下打印，表示已成功删除：</p>
+<pre class="line-numbers language-json" data-language="json"><code class="language-json"><span class="token punctuation">{</span><span class="token property">"acknowledged"</span><span class="token operator">:</span><span class="token boolean">true</span><span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p>  现在，重新设置elasticsearch密码。<br>3. 用elasticsearch-users操作<br>  找回集群密码, 在 <code>Elasticsearch</code> 的安装目录下，有一个 utility 叫做 <code>elasticsearch-users</code>,我们可以使用这个工具找回我们的用户密码<br>  首先，我们来创建另外一个超级用户 <code>newadmin</code>：</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">bin/elasticsearch-users <span class="token function">useradd</span> newadmin <span class="token parameter variable">-p</span> password <span class="token parameter variable">-r</span> superuser<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p>  我们接下来使用这个刚刚创建的超级用户来针对原有的 <code>elastic</code> 用户进行<code>重置密码</code>：</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">curl</span> <span class="token parameter variable">-s</span> <span class="token parameter variable">--user</span> newadmin:password <span class="token parameter variable">-XPUT</span> <span class="token string">"http://localhost:9200/_xpack/security/user/elastic/_password?pretty"</span> <span class="token parameter variable">-H</span> <span class="token string">'Content-Type: application/json'</span> <span class="token parameter variable">-d</span> <span class="token string">'{"password":"password1"}'</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p>  在上面，我们重置用户 <code>elastic</code> 的密码为 <code>password1</code>。我们可以通过如下的命令来检查我们是否可以通过这个重置的密码来对集群进行访问：</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">curl</span> <span class="token parameter variable">--user</span> elastic:password1 <span class="token parameter variable">-X</span> GET <span class="token string">"http://localhost:9200?pretty"</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 <pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">$ <span class="token function">curl</span> <span class="token parameter variable">--user</span> elastic:password1 <span class="token parameter variable">-X</span> GET <span class="token string">"http://localhost:9200?pretty"</span>
 <span class="token punctuation">{</span>
   <span class="token string">"name"</span> <span class="token builtin class-name">:</span> <span class="token string">"liuxg"</span>,
@@ -832,8 +842,8 @@ bin/elasticsearch-setup-passwords interactive <span aria-hidden="true" class="li
     <span class="token string">"minimum_index_compatibility_version"</span> <span class="token builtin class-name">:</span> <span class="token string">"6.0.0-beta1"</span>
   <span class="token punctuation">}</span>,
   <span class="token string">"tagline"</span> <span class="token builtin class-name">:</span> <span class="token string">"You Know, for Search"</span>
-<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></li>
-</ol>
+<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
 <h5 id="验证"><a href="#验证" class="headerlink" title="验证"></a>验证</h5><p>  浏览器直接访问<code>http://127.0.0.1:9200</code>,会出现输入用户名、密码的弹窗，输入elastic和密码后，才能看到elasticsearch信息；</p>
 <h5 id="kinana-yml-修改"><a href="#kinana-yml-修改" class="headerlink" title="kinana.yml 修改"></a>kinana.yml 修改</h5><pre class="line-numbers language-yaml" data-language="yaml"><code class="language-yaml"><span class="token comment"># 末尾增加</span>
 <span class="token key atrule">elasticsearch.username</span><span class="token punctuation">:</span> <span class="token string">"elastic"</span>
@@ -1091,7 +1101,7 @@ bin/elasticsearch-setup-passwords interactive <span aria-hidden="true" class="li
 <span class="token number">172.16</span>.16.186           <span class="token number">55</span>          <span class="token number">99</span>   <span class="token number">5</span>    <span class="token number">1.33</span>    <span class="token number">1.35</span>     <span class="token number">1.38</span> mdi       *      elastic1<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 <p>  其中 <code>master</code> 列为 <code>*</code> 号表示该节点为<code>主节点</code>；如上所示为最后一行的 <code>elastic1</code> 为 <code>master</code> 节点。</p>
 <h3 id="参考"><a href="#参考" class="headerlink" title="参考"></a>参考</h3><div class="note info no-icon"><p><a target="_blank" rel="noopener" href="http://junyao.tech/posts/c275ac42.html">docker-elk集群实践</a><br><a target="_blank" rel="noopener" href="https://blog.csdn.net/weixin_39555954/article/details/121683147"> Elasticsearch集群配置密码（传统方式&amp;Docker方式）</a><br><a target="_blank" rel="noopener" href="https://blog.csdn.net/smilelims/article/details/119488336">docker安装Elasticsearch+Kibana+密码配置</a><br><a target="_blank" rel="noopener" href="https://blog.csdn.net/Sunshine_Mr_Sun/article/details/126076588">Docker安装ELK详细步骤(生产试验,适用所有版本)</a><br><a target="_blank" rel="noopener" href="https://xinchen.blog.csdn.net/article/details/125196035">Docker下elasticsearch8部署、扩容、基本操作实战(含kibana)</a><br><a target="_blank" rel="noopener" href="https://xinchen.blog.csdn.net/article/details/125232858?spm=1001.2014.3001.5502">docker-compose快速部署elasticsearch-8.x集群+kibana</a></p>
-</div><link rel="stylesheet" href="/css/spoiler.css" type="text/css"><script src="/js/spoiler.js" type="text/javascript" async></script>
+</div>
     </div>
 
     
@@ -1202,13 +1212,13 @@ bin/elasticsearch-setup-passwords interactive <span aria-hidden="true" class="li
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="站点总字数">435k</span>
+    <span title="站点总字数">415k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="站点阅读时长">6:35</span>
+    <span title="站点阅读时长">6:18</span>
   </span>
 </div>
 <div class="busuanzi-count">

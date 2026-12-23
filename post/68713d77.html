@@ -4,7 +4,7 @@
   <!-- hexo-inject:begin --><!-- hexo-inject:end --><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width">
 <meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 5.4.2">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
 
   <link rel="apple-touch-icon" sizes="180x180" href="https://static.xiaosige.com/img/favicon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="https://static.xiaosige.com/img/favicon.png">
@@ -655,7 +655,7 @@ canvas#canvas {
         <i class="far fa-file-word"></i>
       </span>
       <span class="post-meta-item-text">本文字数：</span>
-      <span>3.1k</span>
+      <span>3k</span>
     </span>
     <span class="post-meta-item" title="阅读时长">
       <span class="post-meta-item-icon">
@@ -677,9 +677,14 @@ canvas#canvas {
 
 <h2 id="静态IP设置"><a href="#静态IP设置" class="headerlink" title="静态IP设置"></a>静态IP设置</h2><ol>
 <li><code>su root</code>登录终端  </li>
-<li>确保<code>NM</code>启动<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment">#启动nm网络</span>
-systemctl restart NetworkManager<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></li>
-<li>设置静态IP地址(<code>enp0s5</code>名字各不同)<br>  <code>/etc/sysconfig/network-scripts</code>目录下存放着网卡的配置文件，文件名称是<code>ifcfg- 网卡名称</code>。<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">vi</span> /etc/sysconfig/network-scripts/ifcfg-enp0s5
+<li>确保<code>NM</code>启动</li>
+</ol>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment">#启动nm网络</span>
+systemctl restart NetworkManager<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<ol start="3">
+<li>设置静态IP地址(<code>enp0s5</code>名字各不同)<br>  <code>/etc/sysconfig/network-scripts</code>目录下存放着网卡的配置文件，文件名称是<code>ifcfg- 网卡名称</code>。</li>
+</ol>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">vi</span> /etc/sysconfig/network-scripts/ifcfg-enp0s5
 
 <span class="token assign-left variable">TYPE</span><span class="token operator">=</span>Ethernet
 <span class="token assign-left variable">PROXY_METHOD</span><span class="token operator">=</span>none
@@ -699,14 +704,17 @@ systemctl restart NetworkManager<span aria-hidden="true" class="line-numbers-row
 <span class="token assign-left variable">NAME</span><span class="token operator">=</span>enp0s5
 <span class="token assign-left variable">UUID</span><span class="token operator">=</span>0b14dacc-2e6a-4f89-a3de-888d70ac1334
 <span class="token assign-left variable">DEVICE</span><span class="token operator">=</span>enp0s5
-<span class="token assign-left variable">ONBOOT</span><span class="token operator">=</span>yes             <span class="token comment">#将no改为yes</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></li>
-<li>设置<code>connection</code>,重新启动网络<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># 重新载入一下配置文件</span>
+<span class="token assign-left variable">ONBOOT</span><span class="token operator">=</span>yes             <span class="token comment">#将no改为yes</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<ol start="4">
+<li>设置<code>connection</code>,重新启动网络</li>
+</ol>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># 重新载入一下配置文件</span>
 nmcli c reload
 <span class="token comment"># 重启网卡（下面的三条命令都可以）</span>
 nmcli c up enp0s5 
 nmcli d reapply enp0s5
-nmcli d connect enp0s5<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></li>
-</ol>
+nmcli d connect enp0s5<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
 <p><code>注</code>：原来<code>cento6</code>是使用<code>service network restart</code>,<br>    <code>cento7</code>是使用<code>systemctl restart network</code>，<br>    <code>centos8</code>则命令就变成<code>nmcli c reload</code>。</p>
 <h2 id="关闭图形界面登录"><a href="#关闭图形界面登录" class="headerlink" title="关闭图形界面登录"></a>关闭图形界面登录</h2><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash">systemctl set-default multi-user.target<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
 
@@ -800,7 +808,9 @@ nmcli
 nm-online<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 
 <h2 id="配置语言环境"><a href="#配置语言环境" class="headerlink" title="配置语言环境"></a>配置语言环境</h2><ol>
-<li>设置中文环境<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># vim /etc/profile.d/locale.sh</span>
+<li>设置中文环境</li>
+</ol>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># vim /etc/profile.d/locale.sh</span>
 <span class="token builtin class-name">export</span> <span class="token assign-left variable">LC_CTYPE</span><span class="token operator">=</span>zh_CN.UTF-8
 <span class="token builtin class-name">export</span> <span class="token assign-left variable"><span class="token environment constant">LC_ALL</span></span><span class="token operator">=</span>zh_CN.UTF-8
 
@@ -817,8 +827,11 @@ nm-online<span aria-hidden="true" class="line-numbers-rows"><span></span><span><
 <span class="token comment"># source /etc/profile.d/locale.sh</span>
 <span class="token comment"># source /etc/locale.conf</span>
 <span class="token comment"># source /etc/sysconfig/i18n</span>
-<span class="token comment"># source /etc/environment</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></li>
-<li>设置英文环境<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># vim /etc/profile.d/locale.sh</span>
+<span class="token comment"># source /etc/environment</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<ol start="2">
+<li>设置英文环境</li>
+</ol>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># vim /etc/profile.d/locale.sh</span>
 <span class="token builtin class-name">export</span> <span class="token assign-left variable">LC_CTYPE</span><span class="token operator">=</span>en_US.UTF-8
 <span class="token builtin class-name">export</span> <span class="token assign-left variable"><span class="token environment constant">LC_ALL</span></span><span class="token operator">=</span>en_US.UTF-8
 
@@ -835,9 +848,8 @@ nm-online<span aria-hidden="true" class="line-numbers-rows"><span></span><span><
 <span class="token comment"># source /etc/profile.d/locale.sh</span>
 <span class="token comment"># source /etc/locale.conf</span>
 <span class="token comment"># source /etc/sysconfig/i18n</span>
-<span class="token comment"># source /etc/environment</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre></li>
-</ol>
-<link rel="stylesheet" href="/css/spoiler.css" type="text/css"><script src="/js/spoiler.js" type="text/javascript" async></script>
+<span class="token comment"># source /etc/environment</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
     </div>
 
     
@@ -948,13 +960,13 @@ nm-online<span aria-hidden="true" class="line-numbers-rows"><span></span><span><
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="站点总字数">435k</span>
+    <span title="站点总字数">415k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="站点阅读时长">6:35</span>
+    <span title="站点阅读时长">6:18</span>
   </span>
 </div>
 <div class="busuanzi-count">

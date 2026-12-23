@@ -4,7 +4,7 @@
   <!-- hexo-inject:begin --><!-- hexo-inject:end --><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width">
 <meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 5.4.2">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
 
   <link rel="apple-touch-icon" sizes="180x180" href="https://static.xiaosige.com/img/favicon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="https://static.xiaosige.com/img/favicon.png">
@@ -655,14 +655,14 @@ canvas#canvas {
         <i class="far fa-file-word"></i>
       </span>
       <span class="post-meta-item-text">本文字数：</span>
-      <span>3.2k</span>
+      <span>2.7k</span>
     </span>
     <span class="post-meta-item" title="阅读时长">
       <span class="post-meta-item-icon">
         <i class="far fa-clock"></i>
       </span>
       <span class="post-meta-item-text">阅读时长 &asymp;</span>
-      <span>3 分钟</span>
+      <span>2 分钟</span>
     </span>
 </div>
 
@@ -723,7 +723,7 @@ jenkins/jenkins:2.289.1-lts-centos<span aria-hidden="true" class="line-numbers-r
 <li><code>--name</code> : 自定义容器名</li>
 <li><code>-u</code> : 权限用户名</li>
 <li><code>--privileged</code> : 使用该参数，container内的root拥有真正的root权限，否则，container（容器）内的root只是外部的一个普通用户权限，privileged启动的容器可以看到很多host上的设备，并且可以执行mount，甚至允许你在docker容器内启动docker容器。</li>
-<li> <code>-p 50000:50000</code> : 如果您在其他机器上设置了一个或多个基于JNLP的Jenkins代理程序，而这些代理程序又与 jenkinsci/blueocean 容器交互（充当“主”Jenkins服务器，或者简称为“Jenkins主”）， 则这是必需的。默认情况下，基于JNLP的Jenkins代理通过TCP端口50000与Jenkins主站进行通信。</li>
+<li><code>-p 50000:50000</code> : 如果您在其他机器上设置了一个或多个基于JNLP的Jenkins代理程序，而这些代理程序又与 jenkinsci/blueocean 容器交互（充当“主”Jenkins服务器，或者简称为“Jenkins主”）， 则这是必需的。默认情况下，基于JNLP的Jenkins代理通过TCP端口50000与Jenkins主站进行通信。</li>
 </ul>
 <pre class="line-numbers language-none"><code class="language-none">docker run -d --name=myjenkins \
 --net mynet --ip 172.172.0.12 \
@@ -743,17 +743,22 @@ jenkins/jenkins:2.289.1-lts-centos<span aria-hidden="true" class="line-numbers-r
 
 <h3 id="配置文件"><a href="#配置文件" class="headerlink" title="配置文件"></a>配置文件</h3><p>  进入刚才设置的挂载目录 /home/jenkins 内:</p>
 <ol>
-<li>首先修改hudson.model.UpdateCenter.xml配置文件<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment">#默认路径</span>
+<li>首先修改hudson.model.UpdateCenter.xml配置文件</li>
+</ol>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment">#默认路径</span>
 http://updates.jenkins-ci.org/update-center.json
 
 <span class="token comment">#改成路径</span>
-http://mirror.xmission.com/jenkins/updates/update-center.json<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre></li>
-<li>完成后修改 /updates/default.json 配置文件<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment">#默认路径</span>
+http://mirror.xmission.com/jenkins/updates/update-center.json<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+<ol start="2">
+<li>完成后修改 /updates/default.json 配置文件</li>
+</ol>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment">#默认路径</span>
 <span class="token string">"connectionCheckUrl"</span><span class="token builtin class-name">:</span><span class="token string">"http://www.google.com/"</span> 
 
 <span class="token comment">#改为路径</span>
-<span class="token string">"connectionCheckUrl"</span><span class="token builtin class-name">:</span><span class="token string">"http://www.baidu.com/"</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre></li>
-</ol>
+<span class="token string">"connectionCheckUrl"</span><span class="token builtin class-name">:</span><span class="token string">"http://www.baidu.com/"</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
 <h3 id="重启jenkins容器"><a href="#重启jenkins容器" class="headerlink" title="重启jenkins容器"></a>重启jenkins容器</h3><pre class="line-numbers language-docker" data-language="docker"><code class="language-docker"><span class="token comment">#重启jenkins容器</span>
 docker restart myjenkins<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
 
@@ -763,7 +768,7 @@ docker restart myjenkins<span aria-hidden="true" class="line-numbers-rows"><span
 <blockquote>
 <p>参考：<br><a target="_blank" rel="noopener" href="https://www.cnblogs.com/straycats/p/14033405.html"> docker 部署jenkins </a><br><a target="_blank" rel="noopener" href="https://www.cnblogs.com/nhdlb/p/12576273.html"> Docker：docker安装部署jenkins </a></p>
 </blockquote>
-<link rel="stylesheet" href="/css/spoiler.css" type="text/css"><script src="/js/spoiler.js" type="text/javascript" async></script>
+
     </div>
 
     
@@ -874,13 +879,13 @@ docker restart myjenkins<span aria-hidden="true" class="line-numbers-rows"><span
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="站点总字数">435k</span>
+    <span title="站点总字数">415k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="站点阅读时长">6:35</span>
+    <span title="站点阅读时长">6:18</span>
   </span>
 </div>
 <div class="busuanzi-count">

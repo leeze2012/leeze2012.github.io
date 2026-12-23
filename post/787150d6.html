@@ -4,7 +4,7 @@
   <!-- hexo-inject:begin --><!-- hexo-inject:end --><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width">
 <meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 5.4.2">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
 
   <link rel="apple-touch-icon" sizes="180x180" href="https://static.xiaosige.com/img/favicon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="https://static.xiaosige.com/img/favicon.png">
@@ -649,7 +649,7 @@ canvas#canvas {
         <i class="far fa-file-word"></i>
       </span>
       <span class="post-meta-item-text">本文字数：</span>
-      <span>874</span>
+      <span>806</span>
     </span>
     <span class="post-meta-item" title="阅读时长">
       <span class="post-meta-item-icon">
@@ -676,18 +676,23 @@ docker exec -it [容器Name] /bin/bash<span aria-hidden="true" class="line-numbe
 
 <h3 id="命令优化"><a href="#命令优化" class="headerlink" title="命令优化"></a>命令优化</h3><ol>
 <li>使用 <code>docker exec</code> 命令时，好用，但是命令过长，我们可以通过自定义命令来简化使用</li>
-<li>创建文件 <code>/user/bin/ctn</code> 命令文件，内容如下:<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">docker</span> <span class="token builtin class-name">exec</span> <span class="token parameter variable">-it</span> <span class="token variable">$1</span> /bin/bash<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
-  检查环境变量有没有配置目录 <code>/usr/bin</code> （一般是有配置在环境变量里面的，不过最好再确认一下）<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token environment constant">$PATH</span>
+<li>创建文件 <code>/user/bin/ctn</code> 命令文件，内容如下:</li>
+</ol>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">docker</span> <span class="token builtin class-name">exec</span> <span class="token parameter variable">-it</span> <span class="token variable">$1</span> /bin/bash<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+<p>  检查环境变量有没有配置目录 <code>/usr/bin</code> （一般是有配置在环境变量里面的，不过最好再确认一下）</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token environment constant">$PATH</span>
 bash: /usr/local/bin:/usr/bin:/bin:/usr/local/games:/usr/games: No such <span class="token function">file</span> or directory<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
-  完成上面步骤后，就可以直接通过命令 <code>ctn</code> 来进入容器<div class="note info no-icon"><p>注意：如果是使用非 root 账号创建的命令，而 docker 命令是 root 权限，可能存在权限问题，可以通过设置 <code>chmod 777 /usr/bin/ctn</code> 设置权限，使用 <code>sudo ctn [容器Name] </code> 即可进入容器</p>
+<p>  完成上面步骤后，就可以直接通过命令 <code>ctn</code> 来进入容器</p>
+<div class="note info no-icon"><p>注意：如果是使用非 root 账号创建的命令，而 docker 命令是 root 权限，可能存在权限问题，可以通过设置 <code>chmod 777 /usr/bin/ctn</code> 设置权限，使用 <code>sudo ctn [容器Name] </code> 即可进入容器</p>
 </div>
 <pre class="line-numbers language-docker" data-language="docker"><code class="language-docker">$ ctn [容器Name]<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
-  使用上面命令时，容器Name 需要手动输入，容器出错。我们可以借助 <code>complete</code> 命令来补全 容器Name，在 <code>~/.bashrc</code> （作用于当前用户，如果想要所要用户上校，可以修改 <code>/etc/bashrc</code>）文件中添加一行，内容如下。保存后执行 <code>source ~/.bashrc</code> 使之生效，之后我们输入 <code>ctn</code> 后，按 <code>tab</code> 就会提示或自动补全容器名了了<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># ctn auto complete</span>
+<p>  使用上面命令时，容器Name 需要手动输入，容器出错。我们可以借助 <code>complete</code> 命令来补全 容器Name，在 <code>~/.bashrc</code> （作用于当前用户，如果想要所要用户上校，可以修改 <code>/etc/bashrc</code>）文件中添加一行，内容如下。保存后执行 <code>source ~/.bashrc</code> 使之生效，之后我们输入 <code>ctn</code> 后，按 <code>tab</code> 就会提示或自动补全容器名了了</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token comment"># ctn auto complete</span>
 complete <span class="token parameter variable">-W</span> <span class="token string">"<span class="token variable"><span class="token variable">$(</span><span class="token function">docker</span> <span class="token function">ps</span> --format<span class="token string">"{{.Names}}"</span><span class="token variable">)</span></span>"</span> ctn<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
 <div class="note info no-icon"><p>注意： 由于提示的 容器Name 是 <code>~/.bashrc</code> 生效时的列表，所有如果之后 <code>docker</code> 容器列表有变动，需要重新执行 <code>source ~/.bashrc</code> 使之更新提示列表</p>
-</div></li>
-</ol>
-<link rel="stylesheet" href="/css/spoiler.css" type="text/css"><script src="/js/spoiler.js" type="text/javascript" async></script>
+</div>
+
+
     </div>
 
     
@@ -798,13 +803,13 @@ complete <span class="token parameter variable">-W</span> <span class="token str
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="站点总字数">435k</span>
+    <span title="站点总字数">415k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="站点阅读时长">6:35</span>
+    <span title="站点阅读时长">6:18</span>
   </span>
 </div>
 <div class="busuanzi-count">

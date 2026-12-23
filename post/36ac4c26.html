@@ -4,7 +4,7 @@
   <!-- hexo-inject:begin --><!-- hexo-inject:end --><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width">
 <meta name="theme-color" content="#222" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 5.4.2">
+<meta name="theme-color" content="#222" media="(prefers-color-scheme: dark)"><meta name="generator" content="Hexo 8.1.2">
 
   <link rel="apple-touch-icon" sizes="180x180" href="https://static.xiaosige.com/img/favicon.png">
   <link rel="icon" type="image/png" sizes="32x32" href="https://static.xiaosige.com/img/favicon.png">
@@ -27,15 +27,15 @@
 <meta property="og:url" content="https://www.xiaosige.com/post/36ac4c26.html">
 <meta property="og:site_name" content="小四儿">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://www.xiaosige.com/post/36ac4c26/traefik003.png">
-<meta property="og:image" content="https://www.xiaosige.com/post/36ac4c26/traekit001.png">
-<meta property="og:image" content="https://www.xiaosige.com/post/36ac4c26/traekit002.png">
+<meta property="og:image" content="https://www.xiaosige.com/post/36ac4c26/traefik003.webp">
+<meta property="og:image" content="https://www.xiaosige.com/post/36ac4c26/traekit001.webp">
+<meta property="og:image" content="https://www.xiaosige.com/post/36ac4c26/traekit002.webp">
 <meta property="article:published_time" content="2022-10-10T21:37:02.000Z">
-<meta property="article:modified_time" content="2025-01-05T04:08:51.746Z">
+<meta property="article:modified_time" content="2026-12-23T14:05:10.553Z">
 <meta property="article:author" content="leeze">
 <meta property="article:tag" content="Traefik">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="https://www.xiaosige.com/post/36ac4c26/traefik003.png">
+<meta name="twitter:image" content="https://www.xiaosige.com/post/36ac4c26/traefik003.webp">
 
 
 <link rel="canonical" href="https://www.xiaosige.com/post/36ac4c26.html">
@@ -628,7 +628,7 @@ canvas#canvas {
         <i class="far fa-calendar-check"></i>
       </span>
       <span class="post-meta-item-text">更新于</span>
-      <time title="修改时间：2025-01-05 12:08:51" itemprop="dateModified" datetime="2025-01-05T12:08:51+08:00">2025-01-05</time>
+      <time title="修改时间：2026-12-23 22:05:10" itemprop="dateModified" datetime="2026-12-23T22:05:10+08:00">2026-12-23</time>
     </span>
     <span class="post-meta-item">
       <span class="post-meta-item-icon">
@@ -657,7 +657,7 @@ canvas#canvas {
         <i class="far fa-file-word"></i>
       </span>
       <span class="post-meta-item-text">本文字数：</span>
-      <span>7.1k</span>
+      <span>6.9k</span>
     </span>
     <span class="post-meta-item" title="阅读时长">
       <span class="post-meta-item-icon">
@@ -674,7 +674,7 @@ canvas#canvas {
     
     
     
-    <div class="post-body" itemprop="articleBody"><img data-src="/post/36ac4c26/traefik003.png" style="height:200px;box-shadow:none!important;">
+    <div class="post-body" itemprop="articleBody"><img data-src="/post/36ac4c26/traefik003.webp" style="height:200px;box-shadow:none!important;">
 <span id="more"></span>
 
 <h3 id="简介"><a href="#简介" class="headerlink" title="简介"></a>简介</h3><div class="note info no-icon"><p>  Traefik 是一款开源的边缘路由器，可以作为整个平台的入口（网关），根据逻辑规则，处理并路由整个传入的请求。</p>
@@ -688,7 +688,7 @@ canvas#canvas {
 
 
 <h3 id="配置"><a href="#配置" class="headerlink" title="配置"></a>配置</h3><h4 id="Traefik-中的配置分为2部分"><a href="#Traefik-中的配置分为2部分" class="headerlink" title="Traefik 中的配置分为2部分"></a>Traefik 中的配置分为2部分</h4><div class="note primary no-icon"><ul>
-<li><code>全动态路由配置（动态配置）</code>，从Provider获取<em>，</em>定义如何由系统来处理请求。此配置可以更改并无缝热重载，不会出现任何请求中断或连接丢失。</li>
+<li><code>全动态路由配置（动态配置）</code>，从Provider获取*，*定义如何由系统来处理请求。此配置可以更改并无缝热重载，不会出现任何请求中断或连接丢失。</li>
 <li><code>启动配置（静态配置）</code>，设置与Provider连接并定义Traefik 将侦听的入口点。</li>
 </ul>
 </div>
@@ -765,8 +765,8 @@ TRAEFIK_PROVIDERS_DOCKER：
 <span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
 
 <h3 id="Docker部署Traefik"><a href="#Docker部署Traefik" class="headerlink" title="Docker部署Traefik"></a>Docker部署Traefik</h3><h4 id="创建目录"><a href="#创建目录" class="headerlink" title="创建目录"></a>创建目录</h4><pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">mkdir</span> <span class="token parameter variable">-p</span> /root/docker/traefik/<span class="token punctuation">{</span>config,ssl<span class="token punctuation">}</span><span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
-<img data-src="/post/36ac4c26/traekit001.png" class="" title="traefik目录">
-<img data-src="/post/36ac4c26/traekit002.png" class="" title="config目录">
+<img data-src="/post/36ac4c26/traekit001.webp" class="" title="traefik目录">
+<img data-src="/post/36ac4c26/traekit002.webp" class="" title="config目录">
 <h4 id="创建外部网卡"><a href="#创建外部网卡" class="headerlink" title="创建外部网卡"></a>创建外部网卡</h4><pre class="line-numbers language-docker" data-language="docker"><code class="language-docker">docker network create traefik \
 -o com.docker.network.bridge.name=traefik \
 -o com.docker.network.bridge.host_binding_ipv4=0.0.0.0 \
@@ -845,29 +845,40 @@ TRAEFIK_PROVIDERS_DOCKER：
   <span class="token key atrule">http</span><span class="token punctuation">:</span>
    <span class="token key atrule">address</span><span class="token punctuation">:</span> <span class="token string">":80"</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
 <h4 id="Provider配置"><a href="#Provider配置" class="headerlink" title="Provider配置"></a>Provider配置</h4><ul>
-<li><code>endpoint</code>必需<em>，</em>默认=“unix:///var/run/docker.sock”</li>
+<li><code>endpoint</code>必需*，*默认=“unix:///var/run/docker.sock”</li>
 <li><code>useBindPortIP</code>可选，默认=false，Traefik 将请求路由匹配到容器的 IP/端口。设置<code>useBindPortIP=true</code>，Traefik 使用附加到容器绑定的 IP/端口，而不是其内部网络 IP/端口。当与<code>traefik.http.services.&lt;name&gt;.loadbalancer.server.port</code>标签结合使用时（告诉 Traefik 将请求路由匹配到特定端口），Traefik 会尝试在 port 上找到绑定<code>traefik.http.services.&lt;name&gt;.loadbalancer.server.port</code>。如果找不到这样的绑定，Traefik 会回退到容器的内部网络 IP，但仍然使用<code>traefik.http.services.&lt;name&gt;.loadbalancer.server.port</code>标签中设置的IP/端口 。</li>
-<li><code>exposedByDefault</code>可选<em>，默认=true。</em>默认情况下Traefik 公开容器。如果设置为<code>false</code>，<code>traefik.enable=true</code>则从生成的路由配置中忽略没有标签的容器。</li>
+<li><code>exposedByDefault</code>可选*，默认=true。*默认情况下Traefik 公开容器。如果设置为<code>false</code>，<code>traefik.enable=true</code>则从生成的路由配置中忽略没有标签的容器。</li>
 <li><code>network</code>可选，默认=“”定义用于连接到所有容器的默认 docker 网络。可以使用<code>traefik.docker.network</code>标签在每个容器的基础上覆盖此选项。</li>
-<li><code>defaultRule</code><em>可选，默认=<code>Host(</code><code>)</code>。</em>如果标签未定义任何规则，则该选项定义要应用于容器的路由规则。</li>
-<li><code>swarmMode</code><em>可选，默认=false。</em>启用 Swarm 模式（而不是独立的 Docker）。</li>
-<li><code>swarmModeRefreshSeconds</code><em>可选，默认值=15。</em>定义群模式的轮询间隔（以秒为单位）。</li>
-<li><code>httpClientTimeout</code><em>可选，默认=0。</em>定义 HTTP 连接的客户端超时（以秒为单位）。如果它的值为<code>0</code>，则不设置超时。</li>
-<li><code>watch</code><em>可选，默认=true。</em>监听 Docker Swarm 事件。<h4 id="中间件配置"><a href="#中间件配置" class="headerlink" title="中间件配置"></a>中间件配置</h4><pre class="line-numbers language-properties" data-language="properties"><code class="language-properties"><span class="token comment"># 在 labels 中指定</span>
+<li><code>defaultRule</code>*可选，默认=<code>Host(</code><code>)</code>。*如果标签未定义任何规则，则该选项定义要应用于容器的路由规则。</li>
+<li><code>swarmMode</code>*可选，默认=false。*启用 Swarm 模式（而不是独立的 Docker）。</li>
+<li><code>swarmModeRefreshSeconds</code>*可选，默认值=15。*定义群模式的轮询间隔（以秒为单位）。</li>
+<li><code>httpClientTimeout</code>*可选，默认=0。*定义 HTTP 连接的客户端超时（以秒为单位）。如果它的值为<code>0</code>，则不设置超时。</li>
+<li><code>watch</code>*可选，默认=true。*监听 Docker Swarm 事件。</li>
+</ul>
+<h4 id="中间件配置"><a href="#中间件配置" class="headerlink" title="中间件配置"></a>中间件配置</h4><pre class="line-numbers language-properties" data-language="properties"><code class="language-properties"><span class="token comment"># 在 labels 中指定</span>
 <span class="token key attr-name">traefik.http.middlewares.中间件名称.中间件类型</span><span class="token punctuation">=</span>
 <span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
 <h5 id="常用中间件类型"><a href="#常用中间件类型" class="headerlink" title="常用中间件类型"></a>常用中间件类型</h5><div class="note primary no-icon"><ul>
-<li><code>AddPrefix</code> 添加前缀<pre class="line-numbers language-yaml" data-language="yaml"><code class="language-yaml"><span class="token comment"># Prefixing with /foo</span>
+<li><code>AddPrefix</code> 添加前缀</li>
+</ul>
+<pre class="line-numbers language-yaml" data-language="yaml"><code class="language-yaml"><span class="token comment"># Prefixing with /foo</span>
 <span class="token key atrule">labels</span><span class="token punctuation">:</span>
   <span class="token punctuation">-</span> <span class="token string">"traefik.http.middlewares.add-foo.addprefix.prefix=/foo"</span>
-<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></li>
-<li><code>BasicAuth</code> 添加基本身份验证<pre class="line-numbers language-yaml" data-language="yaml"><code class="language-yaml"><span class="token key atrule">labels</span><span class="token punctuation">:</span>
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+<ul>
+<li><code>BasicAuth</code> 添加基本身份验证</li>
+</ul>
+<pre class="line-numbers language-yaml" data-language="yaml"><code class="language-yaml"><span class="token key atrule">labels</span><span class="token punctuation">:</span>
   <span class="token punctuation">-</span> <span class="token string">"traefik.http.middlewares.test-auth.basicauth.users=test:$$apr1$$H6uskkkW$$IgXLP6ewTrSuBkTrqE8wj/,test2:$$apr1$$d9hr9HBB$$4HxwgUir3HP4EsggP/QNo0"</span>
-<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre></li>
-<li><code>Buffering</code> 限制了可以转发到服务的请求的大小。<br>通过缓冲，Traefik 将整个请求读入内存（可能将大请求缓冲到磁盘中），并拒绝超过指定大小限制的请求。这可以帮助服务避免大量数据（<code>multipart/form-data</code>例如），并且可以最大限度地减少向服务发送数据所花费的时间。<pre class="line-numbers language-yaml" data-language="yaml"><code class="language-yaml"><span class="token comment"># Sets the maximum request body to 2MB</span>
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span></span></code></pre>
+<ul>
+<li><code>Buffering</code> 限制了可以转发到服务的请求的大小。<br>通过缓冲，Traefik 将整个请求读入内存（可能将大请求缓冲到磁盘中），并拒绝超过指定大小限制的请求。这可以帮助服务避免大量数据（<code>multipart/form-data</code>例如），并且可以最大限度地减少向服务发送数据所花费的时间。</li>
+</ul>
+<pre class="line-numbers language-yaml" data-language="yaml"><code class="language-yaml"><span class="token comment"># Sets the maximum request body to 2MB</span>
 <span class="token key atrule">labels</span><span class="token punctuation">:</span>
   <span class="token punctuation">-</span> <span class="token string">"traefik.http.middlewares.limit.buffering.maxRequestBodyBytes=2000000"</span>
-<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre></li>
+<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+<ul>
 <li><code>Compress</code> 中间件使用 gzip 压缩</li>
 <li><code>ContentType</code> 指定是否让<code>Content-Type</code>标头（如果后端尚未定义）自动设置为从响应内容派生的值。</li>
 <li><code>DigestAuth</code> 中间件将您的服务的访问权限限制为已知用户</li>
@@ -886,8 +897,8 @@ TRAEFIK_PROVIDERS_DOCKER：
 <li><code>stripprefix</code> 在转发请求之前从路径中删除前缀</li>
 <li><code>stripprefixregex</code> 在转发请求之前从路径中删除前缀（使用正则表达式）</li>
 </ul>
-</div></li>
-</ul>
+</div>
+
 <h4 id="Router配置"><a href="#Router配置" class="headerlink" title="Router配置"></a>Router配置</h4><pre class="line-numbers language-properties" data-language="properties"><code class="language-properties"><span class="token comment"># 指定路由入口点，http为traefik启动时定义的端口</span>
 <span class="token key attr-name">"traefik.http.routers.自定义路由名称.entrypoints</span><span class="token punctuation">=</span><span class="token value attr-value">http"</span>
 
@@ -959,7 +970,7 @@ TRAEFIK_PROVIDERS_DOCKER：
 <h3 id="PS"><a href="#PS" class="headerlink" title="PS"></a>PS</h3><blockquote>
 <p>参考：<br><a target="_blank" rel="noopener" href="https://github.com/traefik/traefik/releases">https://github.com/traefik/traefik/releases</a><br><a target="_blank" rel="noopener" href="https://doc.traefik.io/traefik/">Traefik的官方文档</a><br><a target="_blank" rel="noopener" href="https://shanyue.tech/op/">Docker 个人服务器运维</a><br><a target="_blank" rel="noopener" href="https://blog.csdn.net/qq_35278597/article/details/124360125">Traefik学习</a><br><a target="_blank" rel="noopener" href="https://blog.csdn.net/qq_42413011/article/details/115430371">docker篇-(docker-compose安装web网关traefik)</a></p>
 </blockquote>
-<link rel="stylesheet" href="/css/spoiler.css" type="text/css"><script src="/js/spoiler.js" type="text/javascript" async></script>
+
     </div>
 
     
@@ -1070,13 +1081,13 @@ TRAEFIK_PROVIDERS_DOCKER：
     <span class="post-meta-item-icon">
       <i class="fa fa-chart-line"></i>
     </span>
-    <span title="站点总字数">435k</span>
+    <span title="站点总字数">415k</span>
   </span>
   <span class="post-meta-item">
     <span class="post-meta-item-icon">
       <i class="fa fa-coffee"></i>
     </span>
-    <span title="站点阅读时长">6:35</span>
+    <span title="站点阅读时长">6:18</span>
   </span>
 </div>
 <div class="busuanzi-count">
